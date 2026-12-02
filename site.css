@@ -1,26 +1,26 @@
-:root{--g:#2BD98F;--n:#0B1730;--n2:#172B52;--mute:#C9D2E3}
+:root{--g:#2BD98F;--n:#0B1B45;--n2:#172B52;--mute:#C9D2E3;--deep:#07112B}
 *{box-sizing:border-box}
-body{margin:0;background:var(--g);color:var(--n);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:hidden}
+body{margin:0;background:var(--n);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:hidden}
 a{color:inherit}
 .wrap{max-width:1280px;margin:0 auto;padding-left:24px;padding-right:24px}
 .g{color:var(--g)}
 /* header */
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:20px;padding-bottom:20px}
-.logo{display:flex;align-items:center;gap:8px;text-decoration:none;background:#0B1B45;color:#fff;border-radius:999px;padding:6px 20px 6px 10px;font-family:Archivo,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:24px;font-weight:700;letter-spacing:.04em}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff;font-family:Archivo,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:24px;font-weight:700;letter-spacing:.04em}
 nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.lang{display:flex;background:rgba(11,23,48,.12);border-radius:999px;padding:4px}
-.lang button{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--n);font:800 15px inherit;font-family:inherit;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--n);color:#fff}
-.btn-sm{display:flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--n);color:#fff;font-weight:800;text-decoration:none}
-.btn{display:inline-flex;align-items:center;gap:12px;min-height:64px;padding:0 32px;border-radius:999px;background:var(--n);color:#fff;font-weight:900;font-size:21px;text-decoration:none}
+.lang{display:flex;background:rgba(255,255,255,.12);border-radius:999px;padding:4px}
+.lang button{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:#fff;font:800 15px inherit;font-family:inherit;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--g);color:var(--n)}
+.btn-sm{display:flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--g);color:var(--n);font-weight:800;text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:64px;padding:0 32px;border-radius:999px;background:var(--g);color:var(--n);font-weight:900;font-size:21px;text-decoration:none}
 /* hero */
 .hero{display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding-top:24px;padding-bottom:110px}
 .hero-copy{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:26px}
 h1{margin:0;font-size:clamp(52px,9vw,148px);line-height:.88;font-weight:900;letter-spacing:-.03em}
-.lead{margin:0;font-size:clamp(20px,2.2vw,26px);line-height:1.3;font-weight:600;max-width:520px}
+.lead{margin:0;color:var(--mute);font-size:clamp(20px,2.2vw,26px);line-height:1.3;font-weight:600;max-width:520px}
 .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
-.pilot{font-size:15px;font-weight:800}
-.chat{flex:0 1 420px;min-width:0;background:#fff;border-radius:36px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:14px 14px 0 var(--n)}
+.pilot{font-size:15px;font-weight:800;color:var(--g)}
+.chat{flex:0 1 420px;min-width:0;background:#fff;border-radius:36px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:14px 14px 0 var(--g);color:var(--n)}
 .chat-head{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #E6EAF0}
 .chat-head b{display:block;font-size:17px}.chat-head small{color:#5A6578;font-size:13px}
 .b{border-radius:22px;padding:13px 17px;font-size:18px;max-width:85%}
@@ -39,16 +39,17 @@ h1{margin:0;font-size:clamp(52px,9vw,148px);line-height:.88;font-weight:900;lett
 .band-text{position:relative;width:100%;padding-bottom:48px}
 .band h2{margin:0;color:#fff;font-size:clamp(44px,8vw,128px);line-height:.92;font-weight:900;letter-spacing:-.03em;max-width:1000px;text-shadow:0 4px 24px rgba(0,0,0,.25)}
 /* steps */
-.steps-bg{background:var(--n);color:#fff}
+.steps-bg{background:var(--g);color:var(--n)}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;padding-top:110px;padding-bottom:110px}
-.steps i{font-style:normal;font-size:20px;font-weight:900;color:var(--g)}
+.steps i{font-style:normal;font-size:20px;font-weight:900;color:var(--n)}
 .steps h3{margin:10px 0;font-size:clamp(48px,7vw,120px);line-height:.92;font-weight:900;letter-spacing:-.03em}
-.steps p{margin:0;font-size:21px;font-weight:600;color:var(--mute)}
+.steps p{margin:0;font-size:21px;font-weight:600;color:var(--n)}
+.steps h3.g{color:#fff}
 /* final */
 .final{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px;padding-top:120px;padding-bottom:120px}
 .final h2{margin:0;font-size:clamp(52px,9vw,148px);line-height:.88;font-weight:900;letter-spacing:-.03em}
 /* footer */
-footer{background:var(--n);color:var(--mute);font-size:15px}
+footer{background:var(--deep);color:var(--mute);font-size:15px}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;padding-top:28px;padding-bottom:12px}
 .foot b{color:#fff;letter-spacing:2px;margin-right:8px;font-family:Archivo,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 .flogo{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -58,7 +59,7 @@ footer{background:var(--n);color:var(--mute);font-size:15px}
 @media (max-width:720px){
   .steps{grid-template-columns:1fr;gap:40px;padding-top:72px;padding-bottom:72px}
   .hero{padding-bottom:72px;gap:36px}
-  .chat{flex-basis:100%;box-shadow:8px 8px 0 var(--n)}
+  .chat{flex-basis:100%;box-shadow:8px 8px 0 var(--g)}
   .final{padding-top:72px;padding-bottom:72px}
   .btn{width:100%;justify-content:center}
   .lang button{padding:0 10px}
@@ -78,7 +79,8 @@ footer{background:var(--n);color:var(--mute);font-size:15px}
   }
 }
 /* legal pages */
-.doc{background:#fff;min-height:100vh}
+.doc{background:#fff;color:var(--n);min-height:100vh}
+.doc .logo{color:var(--n)}
 .doc main{max-width:760px;margin:0 auto;padding:24px 24px 80px;line-height:1.6;font-size:17px}
 .doc h1{font-size:44px;line-height:1;margin:24px 0}
 .doc h2{font-size:22px;margin-top:32px}
