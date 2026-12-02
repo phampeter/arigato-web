@@ -2,8 +2,11 @@
 
 Memory for the site bot (scheduled task). Read first every run.
 
-## Slack channel status
-- 2026-12-02: #arigato-site (C0CPHSDKR7S, private) exists but Peter archived it at 23:56 PST on 1 Dec, 3 minutes after creating it. Bot cannot read new requests or post there. Sent ONE push notification asking Peter to unarchive it (or create a new one) and add Joy and Jonathan. Do not notify again; just stop quietly until the channel is usable.
+## Feedback channel
+- Since 2026-12-02 feedback comes only through the Google Sheet "Arigato website: feedback and proposals" (tab Requests). Slack is no longer used; the old #arigato-site channel note is retired.
+
+## Run log
+- 2026-12-02 (Wed): sheet empty (header only). Not a PM day. Nothing shipped, nothing proposed, no notification.
 
 ## Comps studied
 - None yet. Rotation: Tala PH, GCash, Maya, Wise, Remitly, Cash App, Klarna, Nubank, Chime, Revolut, Kiva, new PH/OFW fintech.
