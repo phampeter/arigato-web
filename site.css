@@ -6,7 +6,7 @@ a{color:inherit}
 .g{color:var(--g)}
 /* header */
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:20px;padding-bottom:20px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:24px;font-weight:900;letter-spacing:3px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;background:#0B1B45;color:#fff;border-radius:999px;padding:6px 20px 6px 10px;font-family:Archivo,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:24px;font-weight:700;letter-spacing:.04em}
 nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .lang{display:flex;background:rgba(11,23,48,.12);border-radius:999px;padding:4px}
 .lang button{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--n);font:800 15px inherit;font-family:inherit;cursor:pointer}
@@ -50,7 +50,8 @@ h1{margin:0;font-size:clamp(52px,9vw,148px);line-height:.88;font-weight:900;lett
 /* footer */
 footer{background:var(--n);color:var(--mute);font-size:15px}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;padding-top:28px;padding-bottom:12px}
-.foot b{color:#fff;letter-spacing:2px;margin-right:8px}
+.foot b{color:#fff;letter-spacing:2px;margin-right:8px;font-family:Archivo,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.flogo{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .links{display:flex;gap:20px;flex-wrap:wrap}.links a{color:var(--g)}
 .fine{padding-bottom:28px;font-size:13px;opacity:.8}
 /* phone */
