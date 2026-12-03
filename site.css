@@ -45,6 +45,7 @@ h1{margin:0;font-size:clamp(52px,9vw,148px);line-height:.88;font-weight:900;lett
 .steps h3{margin:10px 0;font-size:clamp(48px,7vw,120px);line-height:.92;font-weight:900;letter-spacing:-.03em}
 .steps p{margin:0;font-size:21px;font-weight:600;color:var(--n)}
 .steps h3.g{color:#fff}
+@media (min-width:721px){html[lang=fil] .steps h3{font-size:clamp(34px,5vw,76px)}}
 /* final */
 .final{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px;padding-top:120px;padding-bottom:120px}
 .final h2{margin:0;font-size:clamp(52px,9vw,148px);line-height:.88;font-weight:900;letter-spacing:-.03em}
