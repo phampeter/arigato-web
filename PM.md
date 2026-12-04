@@ -8,6 +8,7 @@ Memory for the site bot (scheduled task). Read first every run.
 ## Run log
 - 2026-12-02 (Wed): sheet empty (header only). Not a PM day. Nothing shipped, nothing proposed, no notification.
 - 2026-12-03 (Thu, 8:17 PT PM run): sheet empty. Audit found a P1 layout bug and fixed it (row 2, 7f458ad). Proposed rows 3 to 5. WebFetch of joinarigato.com needs approval in unattended runs, so live checks stay "pushed, live within minutes". The GitHub Pages API is blocked by the proxy.
+- 2026-12-03 (Thu, 18:17 PT): no sheet changes; rows 3 to 5 still Needs approval. Not a PM run. Nothing shipped, no notification.
 
 ## Audit 2026-12-03 (local server, same code as live)
 - iPhone 13 (390x664): H1 visible at ~0.1s, and ~0.5s on throttled slow 3G (500 kbps, 400 ms). Load event at ~1.0s on 3G. Above-the-fold bytes ~50 to 60 KB (images lazy, below the fold). The hero "Start on Messenger" sits at y=467 in EN and y=513 in FIL: reachable with 0 scrolls and 1 tap. "Join the pilot" is in the header too.
