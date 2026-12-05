@@ -11,6 +11,7 @@
     document.querySelectorAll('[data-' + lang + ']').forEach(function (el) { el.innerHTML = el.getAttribute('data-' + lang); });
     document.querySelectorAll('[data-set-lang]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === lang)); });
     try { localStorage.setItem(KEY, lang); } catch (e) {}
+    if (window.onArigatoLang) window.onArigatoLang();
   }
   document.querySelectorAll('[data-set-lang]').forEach(function (b) {
     b.addEventListener('click', function () { apply(b.getAttribute('data-set-lang')); });
