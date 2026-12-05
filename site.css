@@ -138,3 +138,58 @@ footer{background:var(--deep);color:var(--mute);font-size:15px}
   .flow li::before{width:44px;height:44px;font-size:20px}
   .flow .see{grid-column:1/-1}
 }
+/* ===== Calm theme (Affirm/Klarna rule): white page, navy text, green = only things you can tap ===== */
+body{background:#fff;color:var(--n)}
+.logo{color:var(--n)}
+.lead{color:#3B4658}
+.g{color:#12A374}
+.lang{background:#EEF2F6}
+.lang button{color:var(--n)}
+.lang button[aria-pressed=true]{background:#fff;color:var(--n);box-shadow:0 1px 3px rgba(11,27,69,.18)}
+.btn-sm{background:transparent;color:var(--n);border:2px solid var(--n)}
+.btn{background:var(--g);color:var(--n);box-shadow:0 2px 0 rgba(11,27,69,.15)}
+.btn:hover{filter:brightness(.95)}
+.textlink{color:var(--n);font-weight:800;font-size:18px;text-decoration:underline;text-underline-offset:4px}
+.pilot{color:#5A6578;font-weight:600;font-size:15px}
+.hero{padding-bottom:80px}
+/* chat preview = a picture, not controls */
+.mockwrap{flex:0 1 400px;min-width:0;margin:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.mockwrap figcaption{font-size:13px;color:#5A6578;font-weight:600}
+.chat{width:100%;flex:none;box-shadow:none;border:10px solid #DDE3EC;border-radius:40px;background:#fff;pointer-events:none;user-select:none}
+.yes{background:#fff;border:1.5px solid #CBD3DF;color:var(--n);font-weight:800}
+.paid{background:#E9F9F1;color:var(--n)}
+.paid small{color:#0A6B4C}
+.dot{background:#fff;color:#12A374;border:1.5px solid #9FE3C4}
+/* path cards = clear links */
+.paths-bg{background:#fff}
+.paths{padding-top:8px}
+.path{background:#fff;color:var(--n);border:2px solid #DDE3EC}
+.path:hover{border-color:var(--n)}
+.path .k{color:#5A6578}
+.path span.d{color:#3B4658}
+.path span.go{display:inline-flex;align-self:flex-start;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--g);color:var(--n)}
+/* steps band: neutral */
+.steps-bg{background:#F4F7FB}
+.steps h3,.steps h3.g{color:var(--n)}
+.steps i{color:#5A6578}
+.steps p{color:#3B4658}
+/* final + footer */
+.final h2{color:var(--n)}
+footer{background:var(--n)}
+.links a{color:#fff}
+/* sub pages */
+.kicker{background:none;padding:0;color:#5A6578;text-transform:uppercase;letter-spacing:.08em;font-size:13px}
+.need li{background:none;padding:0;color:var(--n);font-weight:600}
+.need li svg{color:#12A374}
+.need{gap:8px 24px}
+.flow-bg{background:#F4F7FB}
+.flow .tap,.flow .tap.no{background:#fff;color:var(--n);border:1.5px solid #CBD3DF;font-weight:800}
+.flow .see{pointer-events:none}
+.agree .c{background:#F4F7FB;color:#3B4658}
+.agree .c b{color:var(--n)}
+.faq details{border-top:1px solid #DDE3EC}
+.faq details:last-child{border-bottom:1px solid #DDE3EC}
+.faq summary::after{color:var(--n)}
+.faq p{color:#3B4658}
+.other{color:var(--n);text-decoration:underline;text-underline-offset:4px}
+@media (max-width:720px){.chat{box-shadow:none}.path span.go{align-self:stretch;justify-content:center}}
