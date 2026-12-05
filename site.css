@@ -86,3 +86,55 @@ footer{background:var(--deep);color:var(--mute);font-size:15px}
 .doc h1{font-size:44px;line-height:1;margin:24px 0}
 .doc h2{font-size:22px;margin-top:32px}
 .doc .top{max-width:760px}
+/* path chooser (home) */
+.paths-bg{background:var(--n)}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding-bottom:96px}
+.paths h2{grid-column:1/-1;margin:0 0 6px;font-size:clamp(28px,3.4vw,44px);font-weight:900;letter-spacing:-.02em}
+.path{display:flex;flex-direction:column;gap:10px;padding:28px;border-radius:28px;background:#172B52;color:#fff;text-decoration:none;border:2px solid transparent;transition:border-color .2s,transform .2s}
+.path:hover{border-color:var(--g);transform:translateY(-3px)}
+.path .k{font-size:14px;font-weight:800;color:var(--g);letter-spacing:.06em;text-transform:uppercase}
+.path b{font-size:clamp(26px,3vw,38px);line-height:1.05;font-weight:900}
+.path span.d{font-size:18px;color:var(--mute)}
+.path span.go{margin-top:auto;padding-top:10px;font-weight:800;color:var(--g)}
+/* sub pages */
+.sub{padding-top:12px;padding-bottom:72px;display:flex;flex-direction:column;gap:22px;max-width:900px}
+.kicker{align-self:flex-start;padding:8px 14px;border-radius:999px;background:rgba(43,217,143,.16);color:var(--g);font-weight:800;font-size:14px}
+.sub h1{font-size:clamp(46px,7vw,104px)}
+.need{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.need li{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#172B52;font-weight:700;font-size:16px}
+.need li svg{color:var(--g);flex:none}
+.flow-bg{background:#F4F7FB;color:var(--n)}
+.flow{padding-top:80px;padding-bottom:80px;max-width:980px}
+.flow h2,.faq h2,.agree h2{margin:0 0 28px;font-size:clamp(34px,5vw,64px);line-height:1;font-weight:900;letter-spacing:-.03em}
+.flow ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px;counter-reset:s}
+.flow li{counter-increment:s;display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,300px);gap:20px;align-items:center;background:#fff;border-radius:24px;padding:22px}
+.flow li::before{content:counter(s);width:56px;height:56px;border-radius:28px;background:var(--n);color:var(--g);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:24px}
+.flow h3{margin:0 0 6px;font-size:24px;font-weight:900}
+.flow p{margin:0;font-size:17px;line-height:1.45;color:#3B4658}
+.flow .see{background:#EEF2F6;border-radius:18px;padding:12px 14px;font-size:15px;display:flex;flex-direction:column;gap:8px}
+.flow .see small{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5A6578}
+.flow .bub{align-self:flex-start;background:#fff;border-radius:16px 16px 16px 4px;padding:9px 12px}
+.flow .bub.me{align-self:flex-end;background:var(--n);color:#fff;border-radius:16px 16px 4px 16px}
+.flow .tap{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;padding:9px 12px;background:var(--g);color:var(--n);font-weight:900}
+.flow .tap.no{background:#fff;color:var(--n);border:1px solid #CBD3DF}
+.flow .row{display:flex;gap:8px;flex-wrap:wrap}
+.flow .tip{margin-top:22px;padding:16px 20px;border-radius:18px;background:#fff;border-left:0;font-size:17px;color:#3B4658}
+.agree{padding-top:80px;padding-bottom:40px;max-width:980px}
+.agree .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.agree .c{background:#172B52;border-radius:22px;padding:22px;font-size:17px;line-height:1.45;color:var(--mute)}
+.agree .c b{display:block;color:#fff;font-size:20px;margin-bottom:6px}
+.faq{padding-top:40px;padding-bottom:40px;max-width:980px}
+.faq details{border-top:1px solid rgba(255,255,255,.14);padding:18px 0}
+.faq details:last-child{border-bottom:1px solid rgba(255,255,255,.14)}
+.faq summary{cursor:pointer;font-size:20px;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--g);font-size:26px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:10px 0 0;font-size:17px;line-height:1.5;color:var(--mute);max-width:760px}
+.other{display:inline-block;margin-top:6px;color:var(--g);font-weight:800}
+@media (max-width:720px){
+  .paths,.agree .cards{grid-template-columns:1fr}
+  .flow li{grid-template-columns:44px minmax(0,1fr);gap:14px;padding:18px}
+  .flow li::before{width:44px;height:44px;font-size:20px}
+  .flow .see{grid-column:1/-1}
+}

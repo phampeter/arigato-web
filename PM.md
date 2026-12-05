@@ -38,6 +38,7 @@ Memory for the site bot (scheduled task). Read first every run.
 - 2026-12-03 row 5: named founders line in the footer. P3. Needs approval.
 
 ## Shipped
+- 2026-12-04 (Peter, in chat): two path pages, borrow.html (6-step borrower flow) and vouch.html (5-step guarantor flow), from the Bot Spec doc; "Which one are you?" chooser on the homepage; Messenger links now m.me/joinarigato with ?ref= per button (Joy created the Page at facebook.com/joinarigato); step 3 says "Pay back in 30 days" (covers sheet row 4). No rates or fees stated anywhere.
 - 2026-12-03 row 2 (Site bot, Fix P1): Filipino step headings fit on tablet/desktop. 7f458ad.
 
 ## Experiments
