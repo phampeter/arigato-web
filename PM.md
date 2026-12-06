@@ -17,6 +17,7 @@ Memory for the site bot (scheduled task). Read first every run.
 - 2026-12-04 (Fri, fifth run): no new rows; rows 3 (GoatCounter half) and 5 (founders line) still Needs approval. Nothing shipped, no notification.
 - 2026-12-05 (Sat): no new rows; rows 3 and 5 still Needs approval. Not a PM day. Nothing shipped, no notification.
 - 2026-12-05 (Sat, later run): no new rows; rows 3 and 5 still Needs approval. Noted 5934eb1 (a chat session, not the sheet) moved the page to a white background with green only on buttons; the brief's navy look is now outdated, follow the live site. Nothing shipped, no notification.
+- 2026-12-05 (Sat, third run): no new rows; rows 3 and 5 still Needs approval. Not a PM day. Nothing shipped, no notification.
 
 ## Audit 2026-12-03 (local server, same code as live)
 - iPhone 13 (390x664): H1 visible at ~0.1s, and ~0.5s on throttled slow 3G (500 kbps, 400 ms). Load event at ~1.0s on 3G. Above-the-fold bytes ~50 to 60 KB (images lazy, below the fold). The hero "Start on Messenger" sits at y=467 in EN and y=513 in FIL: reachable with 0 scrolls and 1 tap. "Join the pilot" is in the header too.
