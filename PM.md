@@ -23,6 +23,7 @@ Memory for the site bot (scheduled task). Read first every run.
 - 2026-12-06 (Sun, third run): no new rows; rows 3 and 5 still Needs approval. Not a PM day. Nothing shipped, no notification.
 - 2026-12-07 (Mon, 8:17 PT PM run): no New/Approved/Question/Undo rows; rows 3 and 5 still Needs approval. Audit clean (below). Comps: GCash, Maya, Kiva. Proposed rows 6 and 7. Nothing shipped.
 - 2026-12-07 (Mon, later run): no New/Approved/Question/Undo rows; rows 3, 5, 6, 7 Needs approval. PM work already done today. Nothing shipped, no notification.
+- 2026-12-07 (Mon, third run, 12:17 PT): no New/Approved/Question/Undo rows; rows 3, 5, 6, 7 still Needs approval. Not the PM run. Nothing shipped, no notification.
 
 ## Audit 2026-12-03 (local server, same code as live)
 - iPhone 13 (390x664): H1 visible at ~0.1s, and ~0.5s on throttled slow 3G (500 kbps, 400 ms). Load event at ~1.0s on 3G. Above-the-fold bytes ~50 to 60 KB (images lazy, below the fold). The hero "Start on Messenger" sits at y=467 in EN and y=513 in FIL: reachable with 0 scrolls and 1 tap. "Join the pilot" is in the header too.
