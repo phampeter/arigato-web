@@ -21,6 +21,7 @@ Memory for the site bot (scheduled task). Read first every run.
 - 2026-12-06 (Sun): no new rows; rows 3 and 5 still Needs approval. Not a PM day. Nothing shipped, no notification.
 - 2026-12-06 (Sun, later run): no new rows; rows 3 and 5 still Needs approval. Not a PM day. Nothing shipped, no notification.
 - 2026-12-06 (Sun, third run): no new rows; rows 3 and 5 still Needs approval. Not a PM day. Nothing shipped, no notification.
+- 2026-12-07 (Mon, 8:17 PT PM run): no New/Approved/Question/Undo rows; rows 3 and 5 still Needs approval. Audit clean (below). Comps: GCash, Maya, Kiva. Proposed rows 6 and 7. Nothing shipped.
 
 ## Audit 2026-12-03 (local server, same code as live)
 - iPhone 13 (390x664): H1 visible at ~0.1s, and ~0.5s on throttled slow 3G (500 kbps, 400 ms). Load event at ~1.0s on 3G. Above-the-fold bytes ~50 to 60 KB (images lazy, below the fold). The hero "Start on Messenger" sits at y=467 in EN and y=513 in FIL: reachable with 0 scrolls and 1 tap. "Join the pilot" is in the header too.
@@ -31,7 +32,21 @@ Memory for the site bot (scheduled task). Read first every run.
 - OFW (Singapore): "help family in one tap" is clear, but they won't know what they commit to (are they liable? do they lend their own money?). Needs team facts before any copy.
 - Investor: no team names, no pilot facts, no metrics. -> rows 3 and 5.
 
+## Audit 2026-12-07 (local server, same code as main 728129a)
+- All 7 pages, iPhone 13 and 1440, EN and FIL: no console errors (only the sandboxed Google Fonts request), no horizontal scroll, toggle swaps the H1 on index/borrow/vouch. privacy/terms/delete/404 are English only (no toggle), acceptable for now.
+- Slow 3G iPhone 13: H1 visible ~0.5 s, load ~1.1 s. Homepage bytes on load: ~321 KB on iPhone 13 (DPR 3 picks the 1920w images; a DPR 2 Android at 360px picks the 800w ones), under the 500 KB budget.
+- Hero Messenger button: y=403 EN / 449 FIL on iPhone 13 (0 scrolls, 1 tap); y=572 EN / 686 FIL at 1440x900. Header button at top in both.
+- Borrower: loan, 30 days, up to P5,000 and "see every fee before you say yes" are now clear (borrow.html). New worry: scam fear, because the flow is on Messenger. -> row 6.
+- OFW: homepage card says "one tap, no deposit" but not that they may be asked to cover; only vouch.html says so. -> row 7.
+- Investor: still no named team (row 5 pending) and no numbers (row 3 pending). Not re-proposed.
+
 ## Comps studied
+- 2026-12-07: GCash (GLoan help page), Maya (loans + '6 signs a loan offer is legitimate'), Kiva (about/how).
+  - GCash GLoan: pre-qualified offers only, cash to wallet "within 24 hours", fees only in T&Cs, no lender named on the help page. English only.
+  - Maya guide: legit lender = BSP/SEC registered (verifiable), fees and schedule shown up front, no upfront fees, no sensitive info over Messenger/Viber, Data Privacy Act, a verified support channel. Our flow is on Messenger, so we must counter that worry explicitly.
+  - Kiva: long step-by-step "life of a loan" from borrower to repayment to relending, with one named example borrower threaded through; repayment rate shown inline; FAQ "how does Kiva make money". Format idea for later: a "how we make money" FAQ for investors once the team has the facts.
+  - SEC 2026 advisories: Facebook page posing as licensed lender (Inquirer 603729), impersonation scams on Telegram/Viber (Manila Bulletin 2026-05-29), fake lending apps/cloned sites (Crowdfund Insider 2026-06). Lesson: name our one official Page on the site.
+- Next rotation: Cash App, Klarna, Nubank (and webtonic.io 2026 fintech CRO / Unbounce finance benchmark, still unread).
 - 2026-12-03: Tala PH (tala.ph/borrow), Wise (via raw.studio teardown), Remitly SG->PH (remitly.com/sg/en/philippines).
   - Tala: Filipino headline with English body. CTA "Download Tala now", repeated at the bottom. SEC registration and CA numbers plus a link to the SEC lending list sit in the FOOTER, not the hero. No fee explanation on the page.
   - Wise: shows full cost and the amount received before commitment; status tracker after payment.
@@ -41,8 +56,10 @@ Memory for the site bot (scheduled task). Read first every run.
 
 ## Proposals
 - 2026-12-03 row 3: GoatCounter (cookieless) + ?ref=site_header/site_hero/site_final on m.me links. P3. Needs approval: Peter creates the GoatCounter code; privacy.html update covered by the approval.
-- 2026-12-03 row 4: one line saying it's a small loan you pay back (EN+FIL). P2. Needs approval.
+- 2026-12-03 row 4: one line saying it's a small loan you pay back (EN+FIL). P2. Live 4 Dec (dc7286f) via Peter.
 - 2026-12-03 row 5: named founders line in the footer. P3. Needs approval.
+- 2026-12-07 row 6: 'Stay safe' line (only Page is facebook.com/joinarigato, never ask MPIN/OTP, never pay before cash). P3. Needs approval and fact check.
+- 2026-12-07 row 7: homepage OFW card adds 'If they can't pay, we ask you.' (from vouch.html). P2. Needs approval.
 
 ## Shipped
 - 2026-12-05 (chat session, 5934eb1): calmer look: white page, green only on real buttons, chat preview framed as an example, plain labels instead of pills.
@@ -53,4 +70,4 @@ Memory for the site bot (scheduled task). Read first every run.
 - None.
 
 ## Metrics baseline
-- No analytics yet (proposal row 3 pending).
+- No analytics yet (proposal row 3 pending; ref links live since 4 Dec, GoatCounter code still needed from Peter). No numbers to report on 7 Dec.
