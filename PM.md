@@ -29,6 +29,7 @@ Memory for the site bot (scheduled task). Read first every run.
 - 2026-12-07 (Mon, sixth run, 22:17 PT): no New/Approved/Question/Undo rows; rows 3, 5, 6, 7 still Needs approval. Not the PM run. Noted commits outside the sheet: 7730568 (apply + vouch flow v2), cde249e (Supabase project, email sign-in), 7a3953e (web apply and vouch pages, not linked from the homepage), c5c5245 (6-digit email code sign-in, WhatsApp share). These collect personal data, so audit them on the next PM run (Thu 10 Dec) and check privacy.html still matches. Nothing shipped, no notification.
 - 2026-12-08 (Tue, 8:17 PT): no New/Approved/Question/Undo rows; rows 3, 5, 6, 7 still Needs approval. Not a PM day. No new commits on main since 39c8719. Nothing shipped, no notification.
 - 2026-12-08 (Tue, 10:17 run): no New/Approved/Question/Undo rows; rows 3, 5, 6, 7 still Needs approval. Not a PM day. No new commits on main. Nothing shipped, no notification.
+- 2026-12-08 (Tue, 12:17 run): no New/Approved/Question/Undo rows; rows 3, 5, 6, 7 still Needs approval. Not a PM day. No new commits on main. Nothing shipped, no notification.
 
 ## Audit 2026-12-03 (local server, same code as live)
 - iPhone 13 (390x664): H1 visible at ~0.1s, and ~0.5s on throttled slow 3G (500 kbps, 400 ms). Load event at ~1.0s on 3G. Above-the-fold bytes ~50 to 60 KB (images lazy, below the fold). The hero "Start on Messenger" sits at y=467 in EN and y=513 in FIL: reachable with 0 scrolls and 1 tap. "Join the pilot" is in the header too.
