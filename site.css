@@ -256,3 +256,4 @@ footer{background:var(--n)}
 .app .hint[hidden]{display:none}
 
 .check.consent{margin-bottom:4px}
+.sso[hidden],.status[hidden]{display:none}

@@ -14,8 +14,14 @@ HEADER='''<header class="wrap top">
 FB='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>'
 G='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3a7.2 7.2 0 0 1-10.7-3.8h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1A7.2 7.2 0 0 1 12 4.8z"/></svg>'
 def sso(n_en,n_fil):
-    return f'''<button class="sso fb" data-sso="facebook">{FB}{t('Continue with Facebook','Magpatuloy gamit ang Facebook')}</button>
-      <button class="sso" data-sso="google">{G}{t('Continue with Google','Magpatuloy gamit ang Google')}</button>
+    return f'''<button class="sso fb" data-sso="facebook" hidden>{FB}{t('Continue with Facebook','Magpatuloy gamit ang Facebook')}</button>
+      <button class="sso" data-sso="google" hidden>{G}{t('Continue with Google','Magpatuloy gamit ang Google')}</button>
+      <form class="emailform" novalidate>
+        <label class="lbl">{t('Your email','Ang email mo')}<input class="field emailin" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com" style="margin-top:8px"></label>
+        <button class="primary" type="submit">{t('Email me a sign-in link','I-email sa akin ang sign-in link')}</button>
+        <p class="err emailerr" role="alert"></p>
+        <p class="status ok emailsent" role="status" hidden>{t('Check your email and tap the link. It opens this page again.','Tingnan ang email mo at pindutin ang link. Babalik ka sa page na ito.')}</p>
+      </form>
       {t(n_en,n_fil,'p',' class="hint" style="margin-top:6px"')}'''
 def page(fname,title,body,init):
     return f'''<!doctype html>

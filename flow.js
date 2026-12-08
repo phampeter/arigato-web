@@ -17,6 +17,7 @@
   function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ return {}; } }
   function peso(n){ return '₱' + Number(n).toLocaleString('en-PH'); }
   function feeOf(a){ return Math.round(a * FEE_RATE); }
+  function nameFromEmail(user){ var w = String((user && user.email) || '').split('@')[0].split(/[._\-+0-9]/)[0]; return w ? w.charAt(0).toUpperCase() + w.slice(1, 40).toLowerCase() : ''; }
   function dueOf(r){ return r.total_due || (r.amount + feeOf(r.amount)); }
   function firstName(user){
     var m = (user && user.user_metadata) || {};
@@ -36,6 +37,21 @@
   }
   document.addEventListener('click', function(e){
     var b = e.target.closest('[data-sso]'); if (b) { e.preventDefault(); sso(b.dataset.sso); }
+  });
+  // Show only the sign-in providers that are switched on in config.js (email link always works).
+  (cfg.providers || []).forEach(function(p){
+    document.querySelectorAll('[data-sso="' + p + '"]').forEach(function(b){ b.hidden = false; });
+  });
+  document.addEventListener('submit', async function(e){
+    var f = e.target.closest('.emailform'); if (!f) return;
+    e.preventDefault(); if (!live) return;
+    var input = f.querySelector('.emailin'), err = f.querySelector('.emailerr'), ok = f.querySelector('.emailsent'), btn = f.querySelector('button');
+    var email = (input.value || '').trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = T('Enter a valid email address.','Maglagay ng tamang email address.'); return; }
+    err.textContent = ''; btn.disabled = true;
+    var r = await sb.auth.signInWithOtp({ email: email, options: { emailRedirectTo: location.href.split('#')[0] } });
+    if (r.error) { err.textContent = T('We could not send the email. Wait a minute and try again.','Hindi naipadala ang email. Maghintay ng isang minuto at subukan ulit.'); btn.disabled = false; return; }
+    ok.hidden = false;
   });
   function notLive(){
     var c = $('#closed'); if (c) c.hidden = false;
@@ -237,7 +253,7 @@
     $('#okv').onchange = function(){ $('#yes').disabled = !$('#okv').checked; };
     async function decide(v){
       $('#yes').disabled = true; $('#no').disabled = true;
-      var res = await sb.rpc('decide', { p_code: code, p_vouch: v, p_name: firstName(user) || null, p_consent_text: v ? consent() : null });
+      var res = await sb.rpc('decide', { p_code: code, p_vouch: v, p_name: firstName(user) || nameFromEmail(user) || null, p_consent_text: v ? consent() : null });
       if (res.error) {
         var m = res.error.message || '';
         $('#ge').textContent = m.indexOf('same_person') > -1 ? T('You can’t vouch for your own request.','Hindi mo puwedeng i-vouch ang sarili mong request.')
