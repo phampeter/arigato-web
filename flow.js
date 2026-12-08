@@ -34,6 +34,10 @@
   /* ---------- Borrower ---------- */
   async function apply(){
     var d = load();
+    // Prefill from the Messenger assistant's button: apply.html?amount=2000&purpose=bills
+    var qs = new URLSearchParams(location.search);
+    if (['1000','2000','3000','5000'].indexOf(qs.get('amount')) > -1) d.amount = +qs.get('amount');
+    if (PURPOSE.hasOwnProperty(qs.get('purpose'))) d.purpose = qs.get('purpose');
     function syncNext(){
       var a = document.querySelector('input[name=amount]:checked'), p = document.querySelector('input[name=purpose]:checked');
       $('#s1next').disabled = !(a && p);
@@ -55,7 +59,7 @@
       var open = await sb.from('requests').select('*').order('created_at', {ascending:false}).limit(1);
       if (open.data && open.data[0] && ['waiting','vouched','approved','sent'].indexOf(open.data[0].status) > -1) { done(open.data[0]); return; }
     }
-    show(user && d.amount ? 's3' : 's1');
+    show(user && d.amount && d.purpose ? 's3' : 's1');
     document.querySelectorAll('[data-back]').forEach(function(b){ b.onclick = function(){ show(b.dataset.back); }; });
     var meta = (user && user.user_metadata) || {};
     var first = (meta.full_name || meta.name || '').split(' ')[0];
@@ -101,6 +105,16 @@
     st.textContent = peso(r.amount) + ' · ' + txt[0]; st.className = 'status ' + txt[1];
     $('#sharewrap').hidden = s !== 'waiting';
     show('s5');
+    linkMessenger();
+  }
+  // "Questions? Message us" carries a one-time token so the Messenger assistant can see this request.
+  async function linkMessenger(){
+    var a = document.querySelector('#s5 a[href*="m.me/joinarigato"]');
+    if (!a || !live || a.dataset.linked) return;
+    try {
+      var t = await sb.rpc('messenger_link_token');
+      if (t.data && /^[a-f0-9]{32}$/.test(t.data)) { a.href = 'https://m.me/joinarigato?ref=link_' + t.data; a.dataset.linked = '1'; }
+    } catch(e) {}
   }
 
   /* ---------- Guarantor ---------- */
