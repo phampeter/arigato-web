@@ -45,13 +45,35 @@
   document.addEventListener('submit', async function(e){
     var f = e.target.closest('.emailform'); if (!f) return;
     e.preventDefault(); if (!live) return;
-    var input = f.querySelector('.emailin'), err = f.querySelector('.emailerr'), ok = f.querySelector('.emailsent'), btn = f.querySelector('button');
-    var email = (input.value || '').trim();
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = T('Enter a valid email address.','Maglagay ng tamang email address.'); return; }
-    err.textContent = ''; btn.disabled = true;
-    var r = await sb.auth.signInWithOtp({ email: email, options: { emailRedirectTo: location.href.split('#')[0] } });
-    if (r.error) { err.textContent = T('We could not send the email. Wait a minute and try again.','Hindi naipadala ang email. Maghintay ng isang minuto at subukan ulit.'); btn.disabled = false; return; }
-    ok.hidden = false;
+    var err = f.querySelector('.emailerr'), es = f.querySelector('.emailstep'), cs = f.querySelector('.codestep');
+    var email = (f.querySelector('.emailin').value || '').trim();
+    var btn = (cs.hidden ? es : cs).querySelector('.primary');
+    err.textContent = '';
+    if (cs.hidden) {
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = T('Enter a valid email address.','Maglagay ng tamang email address.'); return; }
+      btn.disabled = true;
+      var r = await sb.auth.signInWithOtp({ email: email, options: { shouldCreateUser: true } });
+      btn.disabled = false;
+      if (r.error) { err.textContent = T('We could not send the code. Wait a minute and try again.','Hindi naipadala ang code. Maghintay ng isang minuto at subukan ulit.'); return; }
+      f.querySelector('.emailshow').textContent = email;
+      es.hidden = true; cs.hidden = false; f.querySelector('.codein').focus();
+    } else {
+      var code = (f.querySelector('.codein').value || '').replace(/\D/g, '');
+      if (code.length !== 6) { err.textContent = T('Enter the 6 digits from the email.','Ilagay ang 6 na numero mula sa email.'); return; }
+      btn.disabled = true;
+      var v = await sb.auth.verifyOtp({ email: email, token: code, type: 'email' });
+      if (v.error) { btn.disabled = false; err.textContent = T('That code didn’t work. Check the newest email and try again.','Hindi gumana ang code. Tingnan ang pinakabagong email at subukan ulit.'); return; }
+      location.reload();
+    }
+  });
+  document.addEventListener('input', function(e){
+    if (e.target.classList && e.target.classList.contains('codein') && e.target.value.replace(/\D/g,'').length === 6) {
+      e.target.form.requestSubmit ? e.target.form.requestSubmit() : e.target.form.dispatchEvent(new Event('submit', {cancelable:true, bubbles:true}));
+    }
+  });
+  document.addEventListener('click', function(e){
+    var r = e.target.closest('.resend'); if (!r) return;
+    var f = r.closest('.emailform'); f.querySelector('.codestep').hidden = true; f.querySelector('.emailstep').hidden = false; f.querySelector('.codein').value = '';
   });
   function notLive(){
     var c = $('#closed'); if (c) c.hidden = false;

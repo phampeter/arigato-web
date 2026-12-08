@@ -257,3 +257,4 @@ footer{background:var(--n)}
 
 .check.consent{margin-bottom:4px}
 .sso[hidden],.status[hidden]{display:none}
+.codestep[hidden],.emailstep[hidden]{display:none}

@@ -12,15 +12,23 @@ HEADER='''<header class="wrap top">
   <nav><div class="lang" role="group" aria-label="Language"><button type="button" data-set-lang="en" aria-pressed="true">EN</button><button type="button" data-set-lang="fil" aria-pressed="false">Filipino</button></div></nav>
 </header>'''
 FB='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>'
+WA='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.5-.3z"/></svg>'
 G='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3a7.2 7.2 0 0 1-10.7-3.8h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1A7.2 7.2 0 0 1 12 4.8z"/></svg>'
 def sso(n_en,n_fil):
     return f'''<button class="sso fb" data-sso="facebook" hidden>{FB}{t('Continue with Facebook','Magpatuloy gamit ang Facebook')}</button>
       <button class="sso" data-sso="google" hidden>{G}{t('Continue with Google','Magpatuloy gamit ang Google')}</button>
       <form class="emailform" novalidate>
+        <div class="emailstep">
         <label class="lbl">{t('Your email','Ang email mo')}<input class="field emailin" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com" style="margin-top:8px"></label>
-        <button class="primary" type="submit">{t('Email me a sign-in link','I-email sa akin ang sign-in link')}</button>
+        <button class="primary" type="submit">{t('Send me a 6-digit code','Padalhan ako ng 6-digit na code')}</button>
+        </div>
+        <div class="codestep" hidden>
+        <p class="status ok" role="status">{t('We sent a 6-digit code to','Nagpadala kami ng 6-digit na code sa')} <b class="emailshow"></b></p>
+        <label class="lbl">{t('Enter the code','Ilagay ang code')}<input class="field codein" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" placeholder="123456" style="margin-top:8px;letter-spacing:.3em;font-size:24px;text-align:center"></label>
+        <button class="primary" type="submit">{t('Continue','Magpatuloy')}</button>
+        <button class="back resend" type="button">{t('Use a different email','Ibang email ang gamitin')}</button>
+        </div>
         <p class="err emailerr" role="alert"></p>
-        <p class="status ok emailsent" role="status" hidden>{t('Check your email and tap the link. It opens this page again.','Tingnan ang email mo at pindutin ang link. Babalik ka sa page na ito.')}</p>
       </form>
       {t(n_en,n_fil,'p',' class="hint" style="margin-top:6px"')}'''
 def page(fname,title,body,init):
@@ -71,7 +79,7 @@ apply_body=f'''<div class="prog" aria-hidden="true"><i></i><i></i><i></i><i></i>
   <button class="back" data-back="s1">← {t('Back','Bumalik')}</button>
   {t('Sign in so we know it’s you','Mag-sign in para makilala ka namin','h1')}
   {t('We use your name and profile only to run your loan. We never post anything.','Ginagamit lang namin ang pangalan at profile mo para sa loan mo. Hindi kami magpo-post ng kahit ano.','p',' class="sub2"')}
-  {sso('You’ll come right back here.','Babalik ka rito pagkatapos.')}
+  {sso('No email after a minute? Check spam.','Walang email pagkalipas ng isang minuto? Tingnan ang spam.')}
 </section>
 <section class="step" id="s3" data-n="3" hidden>
   <button class="back" id="s3back">← {t('Back','Bumalik')}</button>
@@ -82,8 +90,8 @@ apply_body=f'''<div class="prog" aria-hidden="true"><i></i><i></i><i></i><i></i>
   <div class="msgprev" id="mprev"></div>
   <label class="check"><input type="checkbox" id="ok3"><span id="ok3text"></span></label>
   <p class="err" id="e3" role="alert"></p>
-  <button class="primary" id="fbm" disabled>{MSGR}{t('Ask family on Messenger','Itanong sa pamilya sa Messenger')}</button>
-  <div class="share"><button id="wa" disabled>WhatsApp</button><button id="viber" disabled>Viber</button><button id="copy" disabled>{t('Copy','Kopyahin')}</button></div>
+  <button class="primary" id="wa" disabled>{WA}{t('Ask family on WhatsApp','Itanong sa pamilya sa WhatsApp')}</button>
+  <div class="share"><button id="fbm" disabled>Messenger</button><button id="viber" disabled>Viber</button><button id="copy" disabled>{t('Copy','Kopyahin')}</button></div>
   {t('Tick the box first. Then pick how to send it.','I-check muna ang kahon. Saka piliin kung paano ipapadala.','p',' class="hint" id="h3"')}
 </section>
 <section class="step" id="s4" data-n="4" hidden>
