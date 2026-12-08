@@ -1,5 +1,8 @@
 # Family credit line — spec
 
+> **Positioning (Peter, 7 Dec 2026):** borrower-first stays the main flow. The borrower picks the amount, then the OFW is asked to vouch, and the vouch screen leads with why to say yes: the family gets cash today, you send nothing, you only pay if they don't, you see every loan. The credit line is offered only AFTER an OFW's first vouch ("Next time, let Mama skip the wait: pre-approve her up to ₱5,000"). It is not a cold sign-up product. "Repay from your next padala" waits for Philippine counsel. No Singapore counsel for now (too small); pilot starts with OFW professionals, not domestic helpers.
+
+
 Branch `credit-line`. Status: built and tested against a mock backend. Not linked from the live site. Not live until Supabase exists and a lawyer clears the standing guarantee.
 
 ## The call
