@@ -20,7 +20,7 @@ const deps = {
   env: {
     appSecret: env("META_APP_SECRET"),
     verifyToken: env("META_VERIFY_TOKEN"),
-    model: env("ANTHROPIC_MODEL", "claude-haiku-4-5"),
+    model: env("ANTHROPIC_MODEL", "claude-haiku-5-5"),
   },
   // deno-lint-ignore no-explicit-any
   background: (globalThis as any).EdgeRuntime?.waitUntil

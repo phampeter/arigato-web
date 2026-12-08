@@ -20,7 +20,7 @@ Code: `supabase/functions/messenger/`. Tests: `deno test supabase/functions/mess
 | Page ID | Joy | used in the curl commands below |
 | A verify token you make up (any long random string) | Peter | secret `META_VERIFY_TOKEN` and the Meta webhook form |
 | Anthropic API key | Peter | secret `ANTHROPIC_API_KEY` |
-| Model (optional) | Peter | secret `ANTHROPIC_MODEL`, default `claude-haiku-4-5` |
+| Model (optional) | Peter | secret `ANTHROPIC_MODEL`, default `claude-haiku-5-5` |
 | Graph API version (optional) | | secret `GRAPH_VERSION`, default `v25.0` |
 | Anthropic API version header (optional) | | secret `ANTHROPIC_VERSION`, default `2023-06-01` |
 
@@ -55,7 +55,7 @@ supabase secrets set \
   META_VERIFY_TOKEN=make-up-a-long-random-string \
   META_PAGE_ACCESS_TOKEN=xxxx \
   ANTHROPIC_API_KEY=sk-ant-xxxx \
-  ANTHROPIC_MODEL=claude-haiku-4-5
+  ANTHROPIC_MODEL=claude-haiku-5-5
 ```
 
 `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are already set for Edge Functions by Supabase.
@@ -180,15 +180,15 @@ Assumptions: 1,000 conversations a month, 6 messages each, so about 6,000 replie
 
 | Item | Estimate | Source checked 7 Dec 2026 |
 |---|---|---|
-| Claude Haiku 4.5 (default): $1 / M input, $5 / M output | about $27 + $7 = **about $34** | claude.com/pricing |
-| Claude Haiku 5.5 (listed there as current, `claude-haiku-5-5`): $0.10 / M input, $0.50 / M output | **about $3.50** | claude.com/pricing, platform.claude.com models overview |
+| Claude Haiku 5.5 (default, `claude-haiku-5-5`, listed as current): $0.10 / M input, $0.50 / M output | about $2.70 + $0.70 = **about $3.50** | claude.com/pricing, platform.claude.com models overview |
+| For comparison, Claude Haiku 4.5 (legacy): $1 / M input, $5 / M output | about $34 | claude.com/pricing |
 | Supabase Free: $0, 500,000 function calls, but projects pause after 1 week of inactivity | $0 | supabase.com/pricing |
 | Supabase Pro: from $25, 2M function calls, never pauses | **$25** (recommended for a live lender) | supabase.com/pricing |
 | Messenger Send API | I didn't find a per-message price on the Meta pages I opened | |
 
-Rough total: **about $30 to $60 a month** at 1,000 conversations. The model cost scales with volume.
+Rough total: **about $30 a month** at 1,000 conversations (Supabase Pro $25 + model about $3.50). The model cost scales with volume.
 
-Haiku 5.5 is listed as current and costs about a tenth as much as 4.5. To switch: `supabase secrets set ANTHROPIC_MODEL=claude-haiku-5-5`. Re-run a few test chats first.
+To use a different model: `supabase secrets set ANTHROPIC_MODEL=<model id>`. Re-run a few test chats first.
 
 ---
 

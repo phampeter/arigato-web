@@ -25,7 +25,7 @@ function deps(model: ScriptedModel, store = new FakeStore(), sender = new FakeSe
     store,
     sender,
     model,
-    env: { appSecret: SECRET, verifyToken: "verify_me", model: "claude-haiku-4-5" },
+    env: { appSecret: SECRET, verifyToken: "verify_me", model: "claude-haiku-5-5" },
     now: () => new Date("2026-12-07T10:00:00Z"),
     log: () => {},
   };
@@ -201,7 +201,7 @@ Deno.test("anthropic client: request shape with mocked fetch", async () => {
       return Promise.resolve(Response.json({ content: [{ type: "text", text: "hello" }], stop_reason: "end_turn" }));
     },
   });
-  const r = await c.create({ model: "claude-haiku-4-5", max_tokens: 10, system: "s", tools: TOOL_DEFS, messages: [{ role: "user", content: "hi" }] });
+  const r = await c.create({ model: "claude-haiku-5-5", max_tokens: 10, system: "s", tools: TOOL_DEFS, messages: [{ role: "user", content: "hi" }] });
   eq(r.stop_reason, "end_turn");
   eq(seen!.url, "https://api.anthropic.com/v1/messages");
   eq(seen!.headers.get("x-api-key"), "sk-test");
@@ -321,7 +321,7 @@ Deno.test("e2e: text -> tool use -> button reply; disclosure only on first reply
   eq(lastMsg.role, "user");
   eq((lastMsg.content as { type: string; tool_use_id: string }[])[0].type, "tool_result");
   eq((lastMsg.content as { tool_use_id: string }[])[0].tool_use_id, "toolu_send_apply_button");
-  eq(model.calls[0].model, "claude-haiku-4-5");
+  eq(model.calls[0].model, "claude-haiku-5-5");
   assert(model.calls[0].system.includes("Never state a fee"));
 
   await post(d, webhook(msgEvent("P1", "how long to pay?")));
