@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apply — Arigato</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&text=ARIGATO&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<svg aria-hidden="true" style="display:none">
+<symbol id="plane" viewBox="0 0 200 200"><polygon points="192.0,30.0 8.0,87.0 68.0,112.0" fill="#7FE0BA"/><polygon points="153.7,48.2 25.6,87.8 67.4,105.2" fill="none" stroke="#FFFFFF" stroke-width="4"/><polygon points="192.0,30.0 68.0,112.0 145.0,139.0" fill="#1FA875"/><polygon points="178.5,46.1 81.4,110.3 141.7,131.5" fill="none" stroke="#A8EDD2" stroke-width="4"/><polygon points="68.0,112.0 80.0,154.0 145.0,139.0" fill="#07573D"/><polygon points="74.7,119.1 83.2,148.7 128.9,138.1" fill="none" stroke="#2E9C72" stroke-width="3"/></symbol>
+<symbol id="msg" viewBox="0 0 24 24"><path d="M12 3C7 3 3 6.7 3 11.3c0 2.5 1.2 4.7 3.1 6.2V21l3-1.7c.9.3 1.9.4 2.9.4 5 0 9-3.7 9-8.4S17 3 12 3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M7.5 13.5l3-3 2.5 2 3.5-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<header class="wrap top">
+  <a class="logo" href="/" aria-label="Arigato home"><svg width="40" height="40" viewBox="0 0 200 200" aria-hidden="true"><use href="#plane"/></svg><span>ARIGATO</span></a>
+  <nav><div class="lang" role="group" aria-label="Language"><button type="button" data-set-lang="en" aria-pressed="true">EN</button><button type="button" data-set-lang="fil" aria-pressed="false">Filipino</button></div></nav>
+</header>
+<main class="app">
+<div class="prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div id="closed" class="closed" hidden><p data-en="Applying on the website opens soon. For now, message us and our team will help you." data-fil="Malapit nang magbukas ang pag-apply sa website. Sa ngayon, i-message kami at tutulungan ka ng team.">Applying on the website opens soon. For now, message us and our team will help you.</p><a class="btn" href="https://m.me/joinarigato?ref=web_closed"><span data-en="Message us" data-fil="I-message kami">Message us</span></a></div>
+<section class="step" id="s1" data-n="1">
+  <div class="status no" id="ended" role="status" hidden></div>
+  <h1 data-en="How much do you need?" data-fil="Magkano ang kailangan mo?">How much do you need?</h1>
+  <div class="choices" role="radiogroup" aria-label="Amount"><label class="choice"><input type="radio" name="amount" value="1000"><span data-en="₱1,000" data-fil="₱1,000">₱1,000</span></label><label class="choice"><input type="radio" name="amount" value="2000"><span data-en="₱2,000" data-fil="₱2,000">₱2,000</span></label><label class="choice"><input type="radio" name="amount" value="3000"><span data-en="₱3,000" data-fil="₱3,000">₱3,000</span></label><label class="choice"><input type="radio" name="amount" value="5000"><span data-en="₱5,000" data-fil="₱5,000">₱5,000</span></label></div>
+  <div class="price" id="price" role="status" hidden></div>
+  <span class="lbl" data-en="What is it for?" data-fil="Para saan ito?">What is it for?</span>
+  <div class="choices" role="radiogroup" aria-label="Purpose"><label class="choice"><input type="radio" name="purpose" value="medical"><span data-en="Medical" data-fil="Medikal">Medical</span></label><label class="choice"><input type="radio" name="purpose" value="school"><span data-en="School" data-fil="Eskuwela">School</span></label><label class="choice"><input type="radio" name="purpose" value="bills"><span data-en="Bills" data-fil="Bayarin">Bills</span></label><label class="choice"><input type="radio" name="purpose" value="family"><span data-en="Family need" data-fil="Pamilya">Family need</span></label><label class="choice"><input type="radio" name="purpose" value="other"><span data-en="Other" data-fil="Iba pa">Other</span></label></div>
+  <button class="primary" id="s1next" disabled><span data-en="Continue" data-fil="Magpatuloy">Continue</span></button>
+  <p class="trust"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M6 11V8a6 6 0 0 1 12 0v3M5 11h14v10H5z"/></svg><span data-en="Arigato never asks for your GCash MPIN or OTP." data-fil="Hindi kailanman hihingin ng Arigato ang GCash MPIN o OTP mo.">Arigato never asks for your GCash MPIN or OTP.</span></p>
+</section>
+<section class="step" id="s2" data-n="2" hidden>
+  <button class="back" data-back="s1">← <span data-en="Back" data-fil="Bumalik">Back</span></button>
+  <h1 data-en="Sign in so we know it’s you" data-fil="Mag-sign in para makilala ka namin">Sign in so we know it’s you</h1>
+  <p class="sub2" data-en="We use your name and profile only to run your loan. We never post anything." data-fil="Ginagamit lang namin ang pangalan at profile mo para sa loan mo. Hindi kami magpo-post ng kahit ano.">We use your name and profile only to run your loan. We never post anything.</p>
+  <button class="sso fb" data-sso="facebook" hidden><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg><span data-en="Continue with Facebook" data-fil="Magpatuloy gamit ang Facebook">Continue with Facebook</span></button>
+      <button class="sso" data-sso="google" hidden><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3a7.2 7.2 0 0 1-10.7-3.8h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1A7.2 7.2 0 0 1 12 4.8z"/></svg><span data-en="Continue with Google" data-fil="Magpatuloy gamit ang Google">Continue with Google</span></button>
+      <form class="emailform" novalidate>
+        <label class="lbl"><span data-en="Your email" data-fil="Ang email mo">Your email</span><input class="field emailin" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com" style="margin-top:8px"></label>
+        <button class="primary" type="submit"><span data-en="Email me a sign-in link" data-fil="I-email sa akin ang sign-in link">Email me a sign-in link</span></button>
+        <p class="err emailerr" role="alert"></p>
+        <p class="status ok emailsent" role="status" hidden><span data-en="Check your email and tap the link. It opens this page again." data-fil="Tingnan ang email mo at pindutin ang link. Babalik ka sa page na ito.">Check your email and tap the link. It opens this page again.</span></p>
+      </form>
+      <p class="hint" style="margin-top:6px" data-en="You’ll come right back here." data-fil="Babalik ka rito pagkatapos.">You’ll come right back here.</p>
+</section>
+<section class="step" id="s3" data-n="3" hidden>
+  <button class="back" id="s3back">← <span data-en="Back" data-fil="Bumalik">Back</span></button>
+  <h1 data-en="Ask your family to say yes" data-fil="Hilingin sa pamilya mo na pumayag">Ask your family to say yes</h1>
+  <p class="sub2" data-en="Send this to a relative working in Singapore. They answer with one tap." data-fil="Ipadala ito sa kamag-anak mong nagtatrabaho sa Singapore. Isang pindot lang ang sagot nila.">Send this to a relative working in Singapore. They answer with one tap.</p>
+  <div id="bnamewrap" hidden><label class="lbl" for="bname"><span data-en="Your first name" data-fil="Ang first name mo">Your first name</span></label><input class="field" id="bname" autocomplete="given-name" maxlength="40"></div>
+  <span class="lbl" data-en="Your message" data-fil="Ang message mo">Your message</span>
+  <div class="msgprev" id="mprev"></div>
+  <label class="check"><input type="checkbox" id="ok3"><span id="ok3text"></span></label>
+  <p class="err" id="e3" role="alert"></p>
+  <button class="primary" id="fbm" disabled><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/></svg><span data-en="Ask family on Messenger" data-fil="Itanong sa pamilya sa Messenger">Ask family on Messenger</span></button>
+  <div class="share"><button id="wa" disabled>WhatsApp</button><button id="viber" disabled>Viber</button><button id="copy" disabled><span data-en="Copy" data-fil="Kopyahin">Copy</span></button></div>
+  <p class="hint" id="h3" data-en="Tick the box first. Then pick how to send it." data-fil="I-check muna ang kahon. Saka piliin kung paano ipapadala.">Tick the box first. Then pick how to send it.</p>
+</section>
+<section class="step" id="s4" data-n="4" hidden>
+  <h1 data-en="Waiting for your family to answer" data-fil="Hinihintay ang sagot ng pamilya mo">Waiting for your family to answer</h1>
+  <div class="status wait" id="st4" role="status"></div>
+  <div class="sum" id="sum4"></div>
+  <button class="secondary" id="again"><span data-en="Send the link again" data-fil="Ipadala ulit ang link">Send the link again</span></button>
+  <a class="textlink2" href="https://m.me/joinarigato?ref=web_status"><span data-en="Questions? Message us" data-fil="May tanong? I-message kami">Questions? Message us</span></a>
+</section>
+<section class="step" id="s5" data-n="5" hidden>
+  <h1 id="yes-title"></h1>
+  <div class="sum big" id="sum5"></div>
+  <label class="lbl" for="gnum"><span data-en="Your GCash number" data-fil="Ang GCash number mo">Your GCash number</span></label><input class="field" id="gnum" inputmode="numeric" autocomplete="tel" placeholder="09XX XXX XXXX" maxlength="16">
+  <label class="lbl" for="gname"><span data-en="Name on your GCash account" data-fil="Pangalan sa GCash account mo">Name on your GCash account</span></label><input class="field" id="gname" autocomplete="name" maxlength="80">
+  <p class="hint" data-en="Use your own GCash. The name should match your sign-in name." data-fil="Sariling GCash mo ang gamitin. Dapat tugma ang pangalan sa pangalan mo sa pag-sign in.">Use your own GCash. The name should match your sign-in name.</p>
+  <p class="err" id="e5" role="alert"></p>
+  <button class="primary" id="accept"><span data-en="Accept" data-fil="Tanggapin">Accept</span></button>
+  <p class="trust"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M6 11V8a6 6 0 0 1 12 0v3M5 11h14v10H5z"/></svg><span data-en="Arigato never asks for your GCash MPIN or OTP." data-fil="Hindi kailanman hihingin ng Arigato ang GCash MPIN o OTP mo.">Arigato never asks for your GCash MPIN or OTP.</span></p>
+</section>
+<section class="step" id="s6" data-n="5" hidden>
+  <h1 id="done-title"></h1>
+  <div class="status ok" id="st6" role="status"></div>
+  <div class="sum" id="sum6"></div>
+  <p class="trust"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M6 11V8a6 6 0 0 1 12 0v3M5 11h14v10H5z"/></svg><span data-en="Arigato never asks for your GCash MPIN or OTP." data-fil="Hindi kailanman hihingin ng Arigato ang GCash MPIN o OTP mo.">Arigato never asks for your GCash MPIN or OTP.</span></p>
+  <a class="textlink2" href="https://m.me/joinarigato?ref=web_status"><span data-en="Questions? Message us" data-fil="May tanong? I-message kami">Questions? Message us</span></a>
+</section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <div class="flogo"><svg width="26" height="26" viewBox="0 0 200 200" aria-hidden="true"><use href="#plane"/></svg><b>ARIGATO</b> <span>Singapore · Manila · Los Angeles</span></div>
+    <div class="links">
+      <a href="privacy.html" data-en="Privacy" data-fil="Privacy">Privacy</a>
+      <a href="delete.html" data-en="Delete my data" data-fil="Burahin ang data ko">Delete my data</a>
+      <a href="terms.html" data-en="Terms" data-fil="Mga tuntunin">Terms</a>
+    </div>
+  </div>
+  <div class="wrap fine" data-en="Invite-only pilot. Arigato is not yet open to the public." data-fil="Pilot na may imbitasyon lamang. Hindi pa bukas sa publiko ang Arigato.">Invite-only pilot. Arigato is not yet open to the public.</div>
+</footer>
+<script src="lang.js"></script>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="flow.js"></script>
+<script>ArigatoFlow.apply();</script>
+</body>
+</html>
