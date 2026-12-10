@@ -37,6 +37,7 @@ Memory for the site bot (scheduled task). Read first every run.
 - 2026-12-09 team facts from Peter (live): pilot loans are lent from Joy's own book (no licensed lender yet, so make no regulatory claims); do NOT publish the track record numbers; legal entity for Privacy/Terms is Rated N Games (not yet added; privacy/terms changes need approval). Open issue: vouch.html says 'Arigato lends the money', which doesn't match the pilot's real lender. Raised with Peter.
 - 2026-12-09 (Wed, 22:17 run): no New/Approved/Question/Undo rows; row 3 still Needs approval (GoatCounter code from Peter). Not a PM day. No new commits on main since 0a4245e. Nothing shipped, no notification.
 - 2026-12-10 (Thu, 8:17 PT PM run): no New/Approved/Question/Undo rows; row 3 still Needs approval (GoatCounter code). Audit clean (below), including the web apply/vouch pages. Comps: Cash App (Borrow), Klarna (Pay in 4); research: webtonic.io 2026 fintech CRO report. Proposed rows 8 to 10. Nothing shipped.
+- 2026-12-10 (Thu, 10:17 PT run): no New/Approved/Question/Undo rows; rows 3, 8, 9, 10 still Needs approval. Not the PM run (done at 8:17). No new commits on main. Nothing shipped, no notification.
 
 ## Audit 2026-12-10 (local server, main 40d98b3)
 - All 9 pages (index, borrow, vouch, apply, v, privacy, terms, delete, 404), iPhone 13 and 1440, EN and FIL: no console errors except sandbox-blocked Google Fonts and jsdelivr (supabase-js) requests; no horizontal scroll; toggle swaps the H1.
