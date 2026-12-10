@@ -36,8 +36,16 @@ Memory for the site bot (scheduled task). Read first every run.
 - 2026-12-09 (Wed, 18:17 PT, Peter live in session): Peter rejected row 5 (keep team anonymous on the site), approved rows 6 and 7. Shipped row 7 (9ee8a3a, OFW card 'If they can't pay, we ask you') and row 6 (c227dd8, 'Stay safe' line in homepage + Borrow footers). Peter asked for an agenda of facts needed from Joy and Jonathan (licence status, price, repayment timing, payout speed, who answers Messenger, track record OK to publish, legal entity for privacy/terms, invite path).
 - 2026-12-09 team facts from Peter (live): pilot loans are lent from Joy's own book (no licensed lender yet, so make no regulatory claims); do NOT publish the track record numbers; legal entity for Privacy/Terms is Rated N Games (not yet added; privacy/terms changes need approval). Open issue: vouch.html says 'Arigato lends the money', which doesn't match the pilot's real lender. Raised with Peter.
 - 2026-12-09 (Wed, 22:17 run): no New/Approved/Question/Undo rows; row 3 still Needs approval (GoatCounter code from Peter). Not a PM day. No new commits on main since 0a4245e. Nothing shipped, no notification.
+- 2026-12-10 (Thu, 8:17 PT PM run): no New/Approved/Question/Undo rows; row 3 still Needs approval (GoatCounter code). Audit clean (below), including the web apply/vouch pages. Comps: Cash App (Borrow), Klarna (Pay in 4); research: webtonic.io 2026 fintech CRO report. Proposed rows 8 to 10. Nothing shipped.
 
-## Audit 2026-12-03 (local server, same code as live)
+## Audit 2026-12-10 (local server, main 40d98b3)
+- All 9 pages (index, borrow, vouch, apply, v, privacy, terms, delete, 404), iPhone 13 and 1440, EN and FIL: no console errors except sandbox-blocked Google Fonts and jsdelivr (supabase-js) requests; no horizontal scroll; toggle swaps the H1.
+- Slow 3G iPhone 13: H1 ~1.25 s in the sandbox (the blocked fonts stylesheet adds time here; 0.5 s on 7 Dec), so not a regression signal. Hero Messenger button y=403 (iPhone 13), y=572 (1440): 0 scrolls, 1 tap.
+- apply.html and v.html are live (Supabase configured) though not linked from the homepage; the Messenger bot can deep-link apply.html?amount=&purpose=. They collect email (6-digit code), GCash number and name, relative's first name. privacy.html and delete.html describe only Messenger, and no operator is named. -> row 8.
+- vouch.html FAQ says 'Arigato lends the money' but the pilot lends from Joy's own book. -> row 9.
+- Price is set in code (flat 10%, flow.js FEE_RATE and supabase/schema.sql) but borrow.html 'What does it cost?' gives no number. -> row 10.
+- Investor: no numbers (row 3 pending); team anonymous by Peter's decision.
+ (local server, same code as live)
 - iPhone 13 (390x664): H1 visible at ~0.1s, and ~0.5s on throttled slow 3G (500 kbps, 400 ms). Load event at ~1.0s on 3G. Above-the-fold bytes ~50 to 60 KB (images lazy, below the fold). The hero "Start on Messenger" sits at y=467 in EN and y=513 in FIL: reachable with 0 scrolls and 1 tap. "Join the pilot" is in the header too.
 - Desktop 1440: ~173 KB on load. No console errors (the Google Fonts request fails only inside the sandbox).
 - BUG (fixed): in Filipino at 721px and up, the step h3s (Humingi / Tanggapin at 7vw) were wider than their 1/3 columns, giving scrollWidth 1458 at 1440 and 798 at 768. Fix: html[lang=fil] .steps h3 clamp(34px,5vw,76px) at min-width 721.
@@ -55,6 +63,12 @@ Memory for the site bot (scheduled task). Read first every run.
 - Investor: still no named team (row 5 pending) and no numbers (row 3 pending). Not re-proposed.
 
 ## Comps studied
+- 2026-12-10: Cash App (cash.app/borrow), Klarna (klarna.com/us/pay-in-4).
+  - Cash App Borrow: hero 'Borrow up to $500 instantly*' with the asterisk to 'not a bank'; value props lead with 'flat fee' (no amount on page); 3-step how-it-works; names the lender (Square Financial Services) in the eligibility section and partner banks in the footer; ratings (App Store, Trustpilot) before the footer; long FAQ incl. 'is borrowing a bad idea?'.
+  - Klarna Pay in 4: hero 'Pay in 4. No interest.' + one CTA; 3 numbered steps; late fees stated in the FAQ with a cap; numbered footnotes collect lender/licence facts; footer says 'Klarna Inc. is not the lender'. No testimonials at all.
+  - Lesson: both are precise about who lends and say the fee structure plainly near the top. Supports rows 9 and 10.
+  - webtonic.io 2026 fintech CRO report: fintech LP avg 4.6% (CuFinder), finance median 8.4% (FoundryCRO), 68% of fintech traffic mobile (CuFinder); form-length data (1 field 13.4%, 3 fields 10.1%, 5 fields 7.8%) from Unbounce 2026 via DigitalApplied. Most speed/CTA/trust lift figures there are unsourced; don't rely on them. Relevant to apply.html: keep fields few.
+- Next rotation: Nubank, Chime, Revolut (and Unbounce finance benchmark page).
 - 2026-12-07: GCash (GLoan help page), Maya (loans + '6 signs a loan offer is legitimate'), Kiva (about/how).
   - GCash GLoan: pre-qualified offers only, cash to wallet "within 24 hours", fees only in T&Cs, no lender named on the help page. English only.
   - Maya guide: legit lender = BSP/SEC registered (verifiable), fees and schedule shown up front, no upfront fees, no sensitive info over Messenger/Viber, Data Privacy Act, a verified support channel. Our flow is on Messenger, so we must counter that worry explicitly.
@@ -74,6 +88,9 @@ Memory for the site bot (scheduled task). Read first every run.
 - 2026-12-03 row 5: named founders line in the footer. P3. Rejected 9 Dec by Peter: keep the team anonymous. Don't re-propose.
 - 2026-12-07 row 6: 'Stay safe' line (only Page is facebook.com/joinarigato, never ask MPIN/OTP, never pay before cash). P3. Approved by Peter 9 Dec, live c227dd8.
 - 2026-12-07 row 7: homepage OFW card adds 'If they can't pay, we ask you.' (from vouch.html). P2. Approved by Peter 9 Dec, live 9ee8a3a.
+- 2026-12-10 row 8: Privacy/Delete pages cover the web apply flow (email sign-in, GCash number, hosting) and name Rated N Games as operator on Privacy and Terms. P1. Needs approval.
+- 2026-12-10 row 9: vouch.html FAQ: replace 'Arigato lends the money' with 'You don't send any money. You only vouch.' P1. Needs approval.
+- 2026-12-10 row 10: borrow.html 'What does it cost?' states the flat fee (P100 per P1,000; P5,000 -> P5,500 in 30 days). Needs Peter to confirm 10% is final and any late fee. P2. Needs approval.
 
 ## Shipped
 - 2026-12-05 (chat session, 5934eb1): calmer look: white page, green only on real buttons, chat preview framed as an example, plain labels instead of pills.
