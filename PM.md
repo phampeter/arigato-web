@@ -33,6 +33,7 @@ Memory for the site bot (scheduled task). Read first every run.
 - 2026-12-08 (Tue, 14:17 run): no New/Approved/Question/Undo rows; rows 3, 5, 6, 7 still Needs approval. Not a PM day. No new commits on main. Nothing shipped, no notification.
 - 2026-12-08 (Tue, 16:17 run): no New/Approved/Question/Undo rows; rows 3, 5, 6, 7 still Needs approval. Not a PM day. No new commits on main. Nothing shipped, no notification.
 - 2026-12-09 (Wed, 8:17 PT): no New/Approved/Question/Undo rows; rows 3, 5, 6, 7 still Needs approval. Not a PM day. No new site commits on main. Nothing shipped, no notification.
+- 2026-12-09 (Wed, 18:17 PT, Peter live in session): Peter rejected row 5 (keep team anonymous on the site), approved rows 6 and 7. Shipped row 7 (9ee8a3a, OFW card 'If they can't pay, we ask you') and row 6 (c227dd8, 'Stay safe' line in homepage + Borrow footers). Peter asked for an agenda of facts needed from Joy and Jonathan (licence status, price, repayment timing, payout speed, who answers Messenger, track record OK to publish, legal entity for privacy/terms, invite path).
 
 ## Audit 2026-12-03 (local server, same code as live)
 - iPhone 13 (390x664): H1 visible at ~0.1s, and ~0.5s on throttled slow 3G (500 kbps, 400 ms). Load event at ~1.0s on 3G. Above-the-fold bytes ~50 to 60 KB (images lazy, below the fold). The hero "Start on Messenger" sits at y=467 in EN and y=513 in FIL: reachable with 0 scrolls and 1 tap. "Join the pilot" is in the header too.
@@ -68,9 +69,9 @@ Memory for the site bot (scheduled task). Read first every run.
 ## Proposals
 - 2026-12-03 row 3: GoatCounter (cookieless) + ?ref=site_header/site_hero/site_final on m.me links. P3. Needs approval: Peter creates the GoatCounter code; privacy.html update covered by the approval.
 - 2026-12-03 row 4: one line saying it's a small loan you pay back (EN+FIL). P2. Live 4 Dec (dc7286f) via Peter.
-- 2026-12-03 row 5: named founders line in the footer. P3. Needs approval.
-- 2026-12-07 row 6: 'Stay safe' line (only Page is facebook.com/joinarigato, never ask MPIN/OTP, never pay before cash). P3. Needs approval and fact check.
-- 2026-12-07 row 7: homepage OFW card adds 'If they can't pay, we ask you.' (from vouch.html). P2. Needs approval.
+- 2026-12-03 row 5: named founders line in the footer. P3. Rejected 9 Dec by Peter: keep the team anonymous. Don't re-propose.
+- 2026-12-07 row 6: 'Stay safe' line (only Page is facebook.com/joinarigato, never ask MPIN/OTP, never pay before cash). P3. Approved by Peter 9 Dec, live c227dd8.
+- 2026-12-07 row 7: homepage OFW card adds 'If they can't pay, we ask you.' (from vouch.html). P2. Approved by Peter 9 Dec, live 9ee8a3a.
 
 ## Shipped
 - 2026-12-05 (chat session, 5934eb1): calmer look: white page, green only on real buttons, chat preview framed as an example, plain labels instead of pills.
