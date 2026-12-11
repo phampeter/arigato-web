@@ -40,6 +40,7 @@ Memory for the site bot (scheduled task). Read first every run.
 - 2026-12-10 (Thu, 10:17 PT run): no New/Approved/Question/Undo rows; rows 3, 8, 9, 10 still Needs approval. Not the PM run (done at 8:17). No new commits on main. Nothing shipped, no notification.
 - 2026-12-10 (Thu, 12:17 PT run): no New/Approved/Question/Undo rows; rows 3, 8, 9, 10 still Needs approval. Not the PM run. No new commits on main. Nothing shipped, no notification.
 - 2026-12-10 (Thu, 14:17 PT run): no New/Approved/Question/Undo rows; rows 3, 8, 9, 10 still Needs approval. Not the PM run. No new commits on main. Nothing shipped, no notification.
+- 2026-12-10 (Thu, 16:17 PT run): no New/Approved/Question/Undo rows; rows 3, 8, 9, 10 still Needs approval. Not the PM run. No new commits on main. Nothing shipped, no notification.
 
 ## Audit 2026-12-10 (local server, main 40d98b3)
 - All 9 pages (index, borrow, vouch, apply, v, privacy, terms, delete, 404), iPhone 13 and 1440, EN and FIL: no console errors except sandbox-blocked Google Fonts and jsdelivr (supabase-js) requests; no horizontal scroll; toggle swaps the H1.
