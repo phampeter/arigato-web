@@ -51,6 +51,7 @@ Memory for the site bot (scheduled task). Read first every run.
 - 2026-12-12 (Sat, 08:17 PT): no sheet changes; rows 3, 8, 9, 10 still Needs approval. Not a PM day. Nothing shipped, no notification.
 - 2026-12-12 (Sat, later run): no sheet changes; rows 3, 8, 9, 10 still Needs approval. Not a PM day. No new commits on main. Nothing shipped, no notification.
 - 2026-12-13 (Sun, 08:17 PT): no sheet changes; rows 3, 8, 9, 10 still Needs approval (row 3 waits on the GoatCounter code; rows 8 to 10 on Peter). Not a PM day. Nothing shipped, no notification.
+- 2026-12-13 (Sun, 14:17): no sheet changes since 08:17; rows 3, 8, 9, 10 still Needs approval. Nothing shipped, no notification.
 
 ## Audit 2026-12-10 (local server, main 40d98b3)
 - All 9 pages (index, borrow, vouch, apply, v, privacy, terms, delete, 404), iPhone 13 and 1440, EN and FIL: no console errors except sandbox-blocked Google Fonts and jsdelivr (supabase-js) requests; no horizontal scroll; toggle swaps the H1.
