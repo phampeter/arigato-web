@@ -53,6 +53,13 @@ Memory for the site bot (scheduled task). Read first every run.
 - 2026-12-13 (Sun, 08:17 PT): no sheet changes; rows 3, 8, 9, 10 still Needs approval (row 3 waits on the GoatCounter code; rows 8 to 10 on Peter). Not a PM day. Nothing shipped, no notification.
 - 2026-12-13 (Sun, 14:17): no sheet changes since 08:17; rows 3, 8, 9, 10 still Needs approval. Nothing shipped, no notification.
 - 2026-12-13 (Sun, 20:17): no sheet changes; rows 3, 8, 9, 10 still Needs approval. Nothing shipped, no notification.
+- 2026-12-14 (Mon, 8:17 PT PM run): no New/Approved/Question/Undo rows; rows 3, 8, 9, 10 still Needs approval. No site commits since 40d98b3. Audit clean (below). Comps: Chime, Nubank (via teardown), Home Credit OFW loan guide; research: Unbounce finance CBR. No new proposals: the site is in good shape and 4 items already wait on Peter (don't pad). Nothing shipped, no notification.
+
+## Audit 2026-12-14 (local server, main cf0f256 = site code 40d98b3)
+- 9 pages x iPhone 13 / 1440 x EN/FIL: no console errors (only sandbox-blocked Google Fonts / jsdelivr), no horizontal scroll, toggle swaps the H1 on index/borrow/vouch/apply. v.html H1 is filled by flow.js from Supabase (blocked here), already bilingual via T(); not a bug. privacy/terms/delete/404 have no toggle (English only, as before).
+- Slow 3G iPhone 13: H1 visible 0.55 s, load 1.24 s. Homepage transfer ~321 KB on iPhone 13 (DPR 3), ~37 KB borrow, ~35 KB vouch. Hero Messenger button y=449 FIL / header y=73 on iPhone 13; y=686 FIL / header y=21 at 1440: 0 scrolls, 1 tap.
+- Readability (own syllable heuristic, approx): index 303 words, FK ~4.7; borrow 593 words, FK ~3.4; vouch 461 words, FK ~3.3. Within Unbounce's best bands (grade 5-7 or lower, 195-715 words). Keep it this way.
+- Persona gaps unchanged and already covered by pending rows: borrower can't see the price (row 10); OFW sees 'Arigato lends' which isn't accurate (row 9); investor/privacy: operator unnamed and privacy understates web data (row 8); no numbers (row 3).
 
 ## Audit 2026-12-10 (local server, main 40d98b3)
 - All 9 pages (index, borrow, vouch, apply, v, privacy, terms, delete, 404), iPhone 13 and 1440, EN and FIL: no console errors except sandbox-blocked Google Fonts and jsdelivr (supabase-js) requests; no horizontal scroll; toggle swaps the H1.
@@ -79,6 +86,13 @@ Memory for the site bot (scheduled task). Read first every run.
 - Investor: still no named team (row 5 pending) and no numbers (row 3 pending). Not re-proposed.
 
 ## Comps studied
+- 2026-12-14: Chime (chime.com/how-it-works), Nubank (landingdoctors.com teardown; nubank.com.br not fetched directly), Home Credit PH OFW loan guide (homecredit.ph/stories/ofw-loan-guide-philippines).
+  - Chime: one 'Get started' CTA + 'See how it works' anchor; 3 numbered steps; says plainly 'a financial technology company, not an FDIC-insured bank' and names partner banks in body and footer; numbered disclosures at the bottom; fees as a 'No fees for...' list with the one exception priced ($2.50); FAQ includes 'how does Chime make money'; social proof is one sourced line, no testimonials.
+  - Nubank teardown: hero lists many products with no single promise; 100M+ customers underused; heavy hero animation/carousel flagged as a mobile load risk. Lesson for us: keep one promise and one CTA; we already do.
+  - Home Credit OFW guide: says the family member who signs 'remains responsible'; tells readers to compare EIR, total repayment, late charges; footer has SEC reg no. + Certificate of Authority + BSP contact; warns against advance payments and sharing OTPs (we already say this). English only.
+  - Lesson: the 'not a bank / who lends' line and 'how we make money' FAQ are standard for credibility. Propose only after rows 9 and 10 settle the lender wording and the fee, since both depend on those facts.
+  - Research: Unbounce Conversion Benchmark Report (2024 data, finance page): finance median 8.3%, credit & lending 8.8%; mobile 11.5% vs desktop 9%; Facebook paid social 10.1%; reading level grade 5-7 converts best (18.1%) vs grade 8-9 (6.5%); 195-715 words perform best. Source: unbounce.com/conversion-benchmark-report/finance-insurance-conversion-rate
+- Next rotation: Revolut (PH launch pending a BSP licence per 2026 news), Wise, Remitly, BCRemit (OFW remittance, expanding 2026).
 - 2026-12-10: Cash App (cash.app/borrow), Klarna (klarna.com/us/pay-in-4).
   - Cash App Borrow: hero 'Borrow up to $500 instantly*' with the asterisk to 'not a bank'; value props lead with 'flat fee' (no amount on page); 3-step how-it-works; names the lender (Square Financial Services) in the eligibility section and partner banks in the footer; ratings (App Store, Trustpilot) before the footer; long FAQ incl. 'is borrowing a bad idea?'.
   - Klarna Pay in 4: hero 'Pay in 4. No interest.' + one CTA; 3 numbered steps; late fees stated in the FAQ with a cap; numbered footnotes collect lender/licence facts; footer says 'Klarna Inc. is not the lender'. No testimonials at all.
@@ -117,4 +131,4 @@ Memory for the site bot (scheduled task). Read first every run.
 - None.
 
 ## Metrics baseline
-- No analytics yet (proposal row 3 pending; ref links live since 4 Dec, GoatCounter code still needed from Peter). No numbers to report on 7 Dec.
+- No analytics yet (proposal row 3 pending; ref links live since 4 Dec, GoatCounter code still needed from Peter). No numbers to report on 7, 10 or 14 Dec.
