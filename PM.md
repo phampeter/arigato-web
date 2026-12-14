@@ -55,6 +55,7 @@ Memory for the site bot (scheduled task). Read first every run.
 - 2026-12-13 (Sun, 20:17): no sheet changes; rows 3, 8, 9, 10 still Needs approval. Nothing shipped, no notification.
 - 2026-12-14 (Mon, 8:17 PT PM run): no New/Approved/Question/Undo rows; rows 3, 8, 9, 10 still Needs approval. No site commits since 40d98b3. Audit clean (below). Comps: Chime, Nubank (via teardown), Home Credit OFW loan guide; research: Unbounce finance CBR. No new proposals: the site is in good shape and 4 items already wait on Peter (don't pad). Nothing shipped, no notification.
 - 2026-12-14 (Mon, 10:17 PT): no sheet changes since the 8:17 PM run; rows 3, 8, 9, 10 still Needs approval. Not a PM run. Nothing shipped, no notification.
+- 2026-12-14 (Mon, 12:17 PT): sheet unchanged; rows 3, 8, 9, 10 still Needs approval. Not a PM run. Nothing shipped, no notification.
 
 ## Audit 2026-12-14 (local server, main cf0f256 = site code 40d98b3)
 - 9 pages x iPhone 13 / 1440 x EN/FIL: no console errors (only sandbox-blocked Google Fonts / jsdelivr), no horizontal scroll, toggle swaps the H1 on index/borrow/vouch/apply. v.html H1 is filled by flow.js from Supabase (blocked here), already bilingual via T(); not a bug. privacy/terms/delete/404 have no toggle (English only, as before).
