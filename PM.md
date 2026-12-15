@@ -57,6 +57,7 @@ Memory for the site bot (scheduled task). Read first every run.
 - 2026-12-14 (Mon, 10:17 PT): no sheet changes since the 8:17 PM run; rows 3, 8, 9, 10 still Needs approval. Not a PM run. Nothing shipped, no notification.
 - 2026-12-14 (Mon, 12:17 PT): sheet unchanged; rows 3, 8, 9, 10 still Needs approval. Not a PM run. Nothing shipped, no notification.
 - 2026-12-14 (Mon, 14:17 PT): sheet unchanged; rows 3, 8, 9, 10 still Needs approval. Not a PM run. No site commits on main since 40d98b3. Noted a new branch origin/credit-line (2 commits: family credit line page, not linked; spec says it's an upsell after the first vouch). Not on main, so not live; audit it if it merges (it will collect data and state terms, so privacy/terms must match). Nothing shipped, no notification.
+- 2026-12-14 (Mon, 20:17 PT): sheet unchanged; rows 3, 8, 9, 10 still Needs approval. Not a PM run. No site commits on main since c227dd8. Off-main branches not live: credit-line (noted 14:17) and ai-assistant (Messenger AI assistant via Supabase Edge Function, 7 Dec; if it ever handles borrower chats, Privacy must mention it). Nothing shipped, no notification.
 
 ## Audit 2026-12-14 (local server, main cf0f256 = site code 40d98b3)
 - 9 pages x iPhone 13 / 1440 x EN/FIL: no console errors (only sandbox-blocked Google Fonts / jsdelivr), no horizontal scroll, toggle swaps the H1 on index/borrow/vouch/apply. v.html H1 is filled by flow.js from Supabase (blocked here), already bilingual via T(); not a bug. privacy/terms/delete/404 have no toggle (English only, as before).
