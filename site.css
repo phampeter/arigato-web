@@ -288,3 +288,5 @@ footer{background:var(--n)}
 .tiles b{overflow-wrap:normal;font-size:18px}
 .tiles>div{padding:12px}
 .dash .hint{margin:10px 0 0}
+.tiles{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}
+.tiles.four b{font-size:clamp(20px,6.4vw,28px)}
