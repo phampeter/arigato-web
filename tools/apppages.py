@@ -165,7 +165,6 @@ lender_body=f"""<div id="closed" class="closed" hidden>{t('Investor login opens 
   <div class="tiles">
     <div><small>{t('Your capital','Ang kapital mo')}</small><b id="lcap"></b></div>
     <div><small>{t('Rate','Rate')}</small><b id="lrate"></b></div>
-    <div><small>{t('Each month','Bawat buwan')}</small><b id="lmonth"></b></div>
   </div>
   {t('Your capital at work','Ang kapital mo, gumagana','h2')}
   <div class="tiles four">

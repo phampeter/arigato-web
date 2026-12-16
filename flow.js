@@ -323,7 +323,6 @@
       $('#lbar').style.width = Math.round(100 * (1 - days / span)) + '%';
       $('#lcap').textContent = money(L.principal, cur);
       $('#lrate').textContent = T((Number(L.monthly_rate) * 100).toFixed(1).replace(/\.0$/, '') + '% a month', (Number(L.monthly_rate) * 100).toFixed(1).replace(/\.0$/, '') + '% kada buwan');
-      $('#lmonth').textContent = money(monthly, cur);
       $('#lpays').innerHTML = pays.length ? pays.map(function(p){
         return '<li><span>' + esc(fmtDate(new Date(p.paid_on + 'T00:00:00'))) + (p.note ? ' · ' + esc(p.note) : '') + '</span><b>' + esc(money(p.amount, cur)) + '</b></li>';
       }).join('') : '<li class="none">' + T('Your first payment is on ' + fmtDate(next) + '.', 'Ang unang bayad mo ay sa ' + fmtDate(next) + '.') + '</li>';
