@@ -144,3 +144,39 @@ vouch_body=f'''{CLOSED}
 </section>'''
 open(root+'/apply.html','w').write(page('apply.html','Apply — Arigato',apply_body,'apply'))
 open(root+'/v.html','w').write(page('v.html','Vouch — Arigato',vouch_body,'vouch'))
+
+lender_body=f"""<div id="closed" class="closed" hidden>{t('Investor login opens soon.','Malapit nang magbukas ang investor login.','p')}</div>
+<section class="step" id="l1" data-n="0" hidden>
+  <p class="kicker" style="margin:0 0 8px">{t('Investors','Mga investor')}</p>
+  {t('Sign in to see your investment','Mag-sign in para makita ang investment mo','h1')}
+  {t('Use the email you gave the Arigato team.','Gamitin ang email na ibinigay mo sa Arigato team.','p',' class="sub2"')}
+  {sso('No email after a minute? Check spam.','Walang email pagkalipas ng isang minuto? Tingnan ang spam.')}
+</section>
+<section class="step" id="l0" data-n="0" hidden>
+  {t('This email isn’t on our investor list','Wala ang email na ito sa listahan ng investor','h1')}
+  <p class="sub2"><span id="lmail"></span></p>
+  <button class="secondary" id="lout">{t('Try a different email','Sumubok ng ibang email')}</button>
+  <a class="secondary" href="mailto:hello@joinarigato.com">{t('Contact the team','Kontakin ang team')}</a>
+</section>
+<section class="step dash" id="l2" data-n="0" hidden>
+  <p class="hello" id="lhello"></p>
+  <div class="earn"><small>{t('Interest paid to you','Interes na naibayad sa iyo')}</small><b id="learned">0</b><span id="lsince"></span></div>
+  <div class="nextpay"><div><small>{t('Next payment','Susunod na bayad')}</small><b id="lnext"></b></div><div class="amt" id="lnextamt"></div><div class="bar" aria-hidden="true"><i id="lbar"></i></div><span id="ldays"></span></div>
+  <div class="tiles">
+    <div><small>{t('Your capital','Ang kapital mo')}</small><b id="lcap"></b></div>
+    <div><small>{t('Rate','Rate')}</small><b id="lrate"></b></div>
+    <div><small>{t('Each month','Bawat buwan')}</small><b id="lmonth"></b></div>
+  </div>
+  {t('Your capital at work','Ang kapital mo, gumagana','h2')}
+  <div class="tiles four">
+    <div><small>{t('Families helped','Pamilyang natulungan')}</small><b id="pfam">0</b></div>
+    <div><small>{t('Loans funded','Loan na napondohan')}</small><b id="ploans">0</b></div>
+    <div><small>{t('Lent out','Naipautang')}</small><b id="plent">₱0</b></div>
+    <div><small>{t('Paid back','Naibalik')}</small><b id="prepaid">₱0</b></div>
+  </div>
+  {t('Totals across all Arigato loans.','Kabuuan ng lahat ng loan ng Arigato.','p',' class="hint"')}
+  {t('Payments to you','Mga bayad sa iyo','h2')}
+  <ul class="pays" id="lpays"></ul>
+  <button class="back" id="lout2">{t('Sign out','Mag-sign out')}</button>
+</section>"""
+open(root+'/lenders.html','w').write(page('lenders.html','Investors — Arigato',lender_body,'lender'))

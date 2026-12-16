@@ -289,5 +289,56 @@
     $('#no').onclick = function(){ decide(false); };
   }
 
-  window.ArigatoFlow = { apply: apply, vouch: vouch, FEE_RATE: FEE_RATE };
+
+  /* ---------- Lender (debt investor) dashboard ---------- */
+  function money(n, cur){ var sym = {USD:'$',SGD:'S$',PHP:'₱'}[cur] || ''; return sym + Number(n).toLocaleString('en-US', {maximumFractionDigits: 2}); }
+  function fmtDate(d){ return d.toLocaleDateString(fil() ? 'fil-PH' : 'en-US', {month:'short', day:'numeric', year:'numeric'}); }
+  function countUp(el, to, fmt){
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = fmt(to); return; }
+    var t0 = null; function step(ts){ if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / 900); k = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(to * k)); if (k < 1) requestAnimationFrame(step); else el.textContent = fmt(to); }
+    requestAnimationFrame(step);
+  }
+  async function lender(){
+    if (!live) { notLive(); return; }
+    var user = (await sb.auth.getUser()).data.user;
+    async function out(){ await sb.auth.signOut(); location.reload(); }
+    if (!user) { show('l1'); return; }
+    var q = await sb.from('lenders').select('id,name,principal,currency,monthly_rate,start_date').limit(1);
+    var L = q.data && q.data[0];
+    if (!L) { $('#lmail').textContent = user.email || ''; $('#lout').onclick = out; show('l0'); return; }
+    var pays = ((await sb.from('lender_payments').select('paid_on,amount,note').order('paid_on', {ascending:false})).data) || [];
+    var pool = ((await sb.rpc('pool_stats')).data || [])[0] || {};
+    var first = true;
+    function render(){
+      var cur = L.currency, monthly = Number(L.principal) * Number(L.monthly_rate);
+      var paid = pays.reduce(function(a, p){ return a + Number(p.amount); }, 0);
+      var start = new Date(L.start_date + 'T00:00:00'), now = new Date(), next = new Date(start), prev = new Date(start), i = 0;
+      while (next <= now) { prev = new Date(next); i++; next = new Date(start.getFullYear(), start.getMonth() + i, start.getDate()); }
+      var days = Math.max(0, Math.ceil((next - now) / 864e5)), span = Math.max(1, (next - prev) / 864e5);
+      $('#lhello').textContent = T('Hi ' + L.name, 'Hi ' + L.name);
+      $('#lsince').textContent = T('since ' + fmtDate(start), 'mula ' + fmtDate(start));
+      $('#lnext').textContent = fmtDate(next);
+      $('#lnextamt').textContent = money(monthly, cur);
+      $('#ldays').textContent = days === 0 ? T('Today','Ngayon') : T('in ' + days + (days === 1 ? ' day' : ' days'), 'sa loob ng ' + days + ' araw');
+      $('#lbar').style.width = Math.round(100 * (1 - days / span)) + '%';
+      $('#lcap').textContent = money(L.principal, cur);
+      $('#lrate').textContent = T((Number(L.monthly_rate) * 100).toFixed(1).replace(/\.0$/, '') + '% a month', (Number(L.monthly_rate) * 100).toFixed(1).replace(/\.0$/, '') + '% kada buwan');
+      $('#lmonth').textContent = money(monthly, cur);
+      $('#lpays').innerHTML = pays.length ? pays.map(function(p){
+        return '<li><span>' + esc(fmtDate(new Date(p.paid_on + 'T00:00:00'))) + (p.note ? ' · ' + esc(p.note) : '') + '</span><b>' + esc(money(p.amount, cur)) + '</b></li>';
+      }).join('') : '<li class="none">' + T('Your first payment is on ' + fmtDate(next) + '.', 'Ang unang bayad mo ay sa ' + fmtDate(next) + '.') + '</li>';
+      var set = first ? countUp : function(el, to, fmt){ el.textContent = fmt(to); };
+      set($('#learned'), Math.round(paid), function(v){ return money(v, cur); });
+      set($('#pfam'), Number(pool.families || 0), String);
+      set($('#ploans'), Number(pool.loans_funded || 0), String);
+      set($('#plent'), Number(pool.lent || 0), peso);
+      set($('#prepaid'), Number(pool.repaid || 0), peso);
+      first = false;
+    }
+    window.onArigatoLang = render; render();
+    $('#lout2').onclick = out;
+    show('l2');
+  }
+
+  window.ArigatoFlow = { apply: apply, vouch: vouch, lender: lender, FEE_RATE: FEE_RATE };
 })();

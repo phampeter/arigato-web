@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investors — Arigato</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&text=ARIGATO&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<svg aria-hidden="true" style="display:none">
+<symbol id="plane" viewBox="0 0 200 200"><polygon points="192.0,30.0 8.0,87.0 68.0,112.0" fill="#7FE0BA"/><polygon points="153.7,48.2 25.6,87.8 67.4,105.2" fill="none" stroke="#FFFFFF" stroke-width="4"/><polygon points="192.0,30.0 68.0,112.0 145.0,139.0" fill="#1FA875"/><polygon points="178.5,46.1 81.4,110.3 141.7,131.5" fill="none" stroke="#A8EDD2" stroke-width="4"/><polygon points="68.0,112.0 80.0,154.0 145.0,139.0" fill="#07573D"/><polygon points="74.7,119.1 83.2,148.7 128.9,138.1" fill="none" stroke="#2E9C72" stroke-width="3"/></symbol>
+<symbol id="msg" viewBox="0 0 24 24"><path d="M12 3C7 3 3 6.7 3 11.3c0 2.5 1.2 4.7 3.1 6.2V21l3-1.7c.9.3 1.9.4 2.9.4 5 0 9-3.7 9-8.4S17 3 12 3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M7.5 13.5l3-3 2.5 2 3.5-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<header class="wrap top">
+  <a class="logo" href="/" aria-label="Arigato home"><svg width="40" height="40" viewBox="0 0 200 200" aria-hidden="true"><use href="#plane"/></svg><span>ARIGATO</span></a>
+  <nav><div class="lang" role="group" aria-label="Language"><button type="button" data-set-lang="en" aria-pressed="true">EN</button><button type="button" data-set-lang="fil" aria-pressed="false">Filipino</button></div></nav>
+</header>
+<main class="app">
+<div id="closed" class="closed" hidden><p data-en="Investor login opens soon." data-fil="Malapit nang magbukas ang investor login.">Investor login opens soon.</p></div>
+<section class="step" id="l1" data-n="0" hidden>
+  <p class="kicker" style="margin:0 0 8px"><span data-en="Investors" data-fil="Mga investor">Investors</span></p>
+  <h1 data-en="Sign in to see your investment" data-fil="Mag-sign in para makita ang investment mo">Sign in to see your investment</h1>
+  <p class="sub2" data-en="Use the email you gave the Arigato team." data-fil="Gamitin ang email na ibinigay mo sa Arigato team.">Use the email you gave the Arigato team.</p>
+  <button class="sso fb" data-sso="facebook" hidden><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg><span data-en="Continue with Facebook" data-fil="Magpatuloy gamit ang Facebook">Continue with Facebook</span></button>
+      <button class="sso" data-sso="google" hidden><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3a7.2 7.2 0 0 1-10.7-3.8h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1A7.2 7.2 0 0 1 12 4.8z"/></svg><span data-en="Continue with Google" data-fil="Magpatuloy gamit ang Google">Continue with Google</span></button>
+      <form class="emailform" novalidate>
+        <div class="emailstep">
+        <label class="lbl"><span data-en="Your email" data-fil="Ang email mo">Your email</span><input class="field emailin" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com" style="margin-top:8px"></label>
+        <button class="primary" type="submit"><span data-en="Send me a 6-digit code" data-fil="Padalhan ako ng 6-digit na code">Send me a 6-digit code</span></button>
+        </div>
+        <div class="codestep" hidden>
+        <p class="status ok" role="status"><span data-en="We sent a 6-digit code to" data-fil="Nagpadala kami ng 6-digit na code sa">We sent a 6-digit code to</span> <b class="emailshow"></b></p>
+        <label class="lbl"><span data-en="Enter the code" data-fil="Ilagay ang code">Enter the code</span><input class="field codein" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" placeholder="123456" style="margin-top:8px;letter-spacing:.3em;font-size:24px;text-align:center"></label>
+        <button class="primary" type="submit"><span data-en="Continue" data-fil="Magpatuloy">Continue</span></button>
+        <button class="back resend" type="button"><span data-en="Use a different email" data-fil="Ibang email ang gamitin">Use a different email</span></button>
+        </div>
+        <p class="err emailerr" role="alert"></p>
+      </form>
+      <p class="hint" style="margin-top:6px" data-en="No email after a minute? Check spam." data-fil="Walang email pagkalipas ng isang minuto? Tingnan ang spam.">No email after a minute? Check spam.</p>
+</section>
+<section class="step" id="l0" data-n="0" hidden>
+  <h1 data-en="This email isn’t on our investor list" data-fil="Wala ang email na ito sa listahan ng investor">This email isn’t on our investor list</h1>
+  <p class="sub2"><span id="lmail"></span></p>
+  <button class="secondary" id="lout"><span data-en="Try a different email" data-fil="Sumubok ng ibang email">Try a different email</span></button>
+  <a class="secondary" href="mailto:hello@joinarigato.com"><span data-en="Contact the team" data-fil="Kontakin ang team">Contact the team</span></a>
+</section>
+<section class="step dash" id="l2" data-n="0" hidden>
+  <p class="hello" id="lhello"></p>
+  <div class="earn"><small><span data-en="Interest paid to you" data-fil="Interes na naibayad sa iyo">Interest paid to you</span></small><b id="learned">0</b><span id="lsince"></span></div>
+  <div class="nextpay"><div><small><span data-en="Next payment" data-fil="Susunod na bayad">Next payment</span></small><b id="lnext"></b></div><div class="amt" id="lnextamt"></div><div class="bar" aria-hidden="true"><i id="lbar"></i></div><span id="ldays"></span></div>
+  <div class="tiles">
+    <div><small><span data-en="Your capital" data-fil="Ang kapital mo">Your capital</span></small><b id="lcap"></b></div>
+    <div><small><span data-en="Rate" data-fil="Rate">Rate</span></small><b id="lrate"></b></div>
+    <div><small><span data-en="Each month" data-fil="Bawat buwan">Each month</span></small><b id="lmonth"></b></div>
+  </div>
+  <h2 data-en="Your capital at work" data-fil="Ang kapital mo, gumagana">Your capital at work</h2>
+  <div class="tiles four">
+    <div><small><span data-en="Families helped" data-fil="Pamilyang natulungan">Families helped</span></small><b id="pfam">0</b></div>
+    <div><small><span data-en="Loans funded" data-fil="Loan na napondohan">Loans funded</span></small><b id="ploans">0</b></div>
+    <div><small><span data-en="Lent out" data-fil="Naipautang">Lent out</span></small><b id="plent">₱0</b></div>
+    <div><small><span data-en="Paid back" data-fil="Naibalik">Paid back</span></small><b id="prepaid">₱0</b></div>
+  </div>
+  <p class="hint" data-en="Totals across all Arigato loans." data-fil="Kabuuan ng lahat ng loan ng Arigato.">Totals across all Arigato loans.</p>
+  <h2 data-en="Payments to you" data-fil="Mga bayad sa iyo">Payments to you</h2>
+  <ul class="pays" id="lpays"></ul>
+  <button class="back" id="lout2"><span data-en="Sign out" data-fil="Mag-sign out">Sign out</span></button>
+</section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <div class="flogo"><svg width="26" height="26" viewBox="0 0 200 200" aria-hidden="true"><use href="#plane"/></svg><b>ARIGATO</b> <span>Singapore · Manila · Los Angeles</span></div>
+    <div class="links">
+      <a href="privacy.html" data-en="Privacy" data-fil="Privacy">Privacy</a>
+      <a href="delete.html" data-en="Delete my data" data-fil="Burahin ang data ko">Delete my data</a>
+      <a href="terms.html" data-en="Terms" data-fil="Mga tuntunin">Terms</a>
+      <a href="lenders.html" data-en="Investors" data-fil="Mga investor">Investors</a>
+    </div>
+  </div>
+  <div class="wrap safe" data-en="<b>Stay safe.</b> Our only Facebook Page is <a href='https://www.facebook.com/joinarigato'>facebook.com/joinarigato</a>. We never ask for your GCash MPIN or OTP, and you never pay anything before you get cash." data-fil="<b>Mag-ingat.</b> Ang tanging Facebook Page namin ay <a href='https://www.facebook.com/joinarigato'>facebook.com/joinarigato</a>. Hindi namin hihingin ang GCash MPIN o OTP mo, at wala kang babayaran bago mo matanggap ang pera."><b>Stay safe.</b> Our only Facebook Page is <a href="https://www.facebook.com/joinarigato">facebook.com/joinarigato</a>. We never ask for your GCash MPIN or OTP, and you never pay anything before you get cash.</div>
+  <div class="wrap fine" data-en="Invite-only pilot. Arigato is not yet open to the public." data-fil="Pilot na may imbitasyon lamang. Hindi pa bukas sa publiko ang Arigato.">Invite-only pilot. Arigato is not yet open to the public.</div>
+</footer>
+<script src="lang.js"></script>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="flow.js"></script>
+<script>ArigatoFlow.lender();</script>
+</body>
+</html>
