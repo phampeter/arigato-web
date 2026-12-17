@@ -65,6 +65,13 @@ Memory for the site bot (scheduled task). Read first every run.
 - 2026-12-16 (Wed, 10:17 run): no New/Approved/Question/Undo rows; rows 3, 8, 9, 10 still Needs approval. Not a PM day. Noted commits outside the sheet (15 Dec 19:22 PT, 7ad2203/4122960/157496c): Investors sign-in + dashboard (lenders.html, noindex, email 6-digit code, shows own capital, interest paid, next payment, pooled loan totals; supabase/lenders.sql) and an 'Investors' link in every footer. Checked index/borrow/vouch/lenders/privacy/apply at iPhone 13 and 1440, EN+FIL: no overflow, no console errors, toggle swaps H1. privacy.html doesn't cover investor sign-in either; added a one-line update to row 8's note (G8). Nothing shipped, no notification.
 - 2026-12-16 (Wed, 12:17 run): no New/Approved/Question/Undo rows; rows 3, 8, 9, 10 still Needs approval. Not a PM day. No new commits on main since 2878d69. Nothing shipped, no notification.
 - 2026-12-16 (Wed, 18:19 run): no New/Approved/Question/Undo rows; rows 3, 8, 9, 10 still Needs approval. Not a PM day. No new site commits since 157496c. Nothing shipped, no notification.
+- 2026-12-17 (Thu, 8:19 PT PM run): no New/Approved/Question/Undo rows; rows 3, 8, 9, 10 still Needs approval (8 to 10 waiting since 10 Dec; row 9 is a live inaccurate claim). Peter's 16 Dec session commits (Tagalog label, sign-in fixes, investor dashboard, update emails) audited: clean (below). Added to G8: Privacy should mention the update emails before they're enabled. Comps: Wise (PH page), BCRemit (news); research: Phenomenon Studio Pacific mobile-first case. No new proposals (site sound, 4 items already wait on Peter; don't pad). Nothing shipped, no notification.
+
+## Audit 2026-12-17 (local server, main 414293f)
+- 10 pages x iPhone 13 / 1440 x EN/Tagalog: no console errors (only sandbox-blocked Google Fonts / jsdelivr), no horizontal scroll, toggle ([data-set-lang=fil]) swaps the H1 on index/borrow/vouch/apply/lenders. v.html H1 comes from Supabase (blocked here), as before.
+- Slow 3G iPhone 13: H1 visible 0.54 s, load 1.26 s, ~33 KB before lazy images. Desktop 323 KB. Messenger buttons: header y=73, hero y=403 (iPhone 13); y=21 / 572 (1440): 0 scrolls, 1 tap.
+- apply flow already saves drafts locally (flow.js save/load), so the offline-draft pattern below is covered.
+- Persona gaps unchanged: price (row 10), who lends (row 9), privacy/operator (row 8, now also investor sign-in and update emails), no numbers (row 3).
 
 ## Audit 2026-12-14 (local server, main cf0f256 = site code 40d98b3)
 - 9 pages x iPhone 13 / 1440 x EN/FIL: no console errors (only sandbox-blocked Google Fonts / jsdelivr), no horizontal scroll, toggle swaps the H1 on index/borrow/vouch/apply. v.html H1 is filled by flow.js from Supabase (blocked here), already bilingual via T(); not a bug. privacy/terms/delete/404 have no toggle (English only, as before).
@@ -97,6 +104,12 @@ Memory for the site bot (scheduled task). Read first every run.
 - Investor: still no named team (row 5 pending) and no numbers (row 3 pending). Not re-proposed.
 
 ## Comps studied
+- 2026-12-17: Wise PH (wise.com/ph/send-money/send-money-to-philippines, stored copy Oct 2026), BCRemit (mb.com.ph 2026-03-11), Phenomenon Studio Pacific Islands case (phenomenonstudio.com, vendor-written).
+  - Wise: H1 + 3 benefit bullets + calculator above the fold showing 'Total fees and taxes' as one number and an arrival estimate; 3 numbered steps; arrival-time table by payment method; security list (2-step, fraud checks, funds held separately); BSP licence (Wise Pilipinas Inc.) in the footer only; Trustpilot rating, no testimonials; English only.
+  - BCRemit: leads on price (~1% vs 6.4% average) and regulators (BSP, FCA) in press; founder's own remittance story as the trust hook.
+  - Phenomenon Studio (vendor case, no sample sizes): offline-first drafts, Grade 5 reading target, 4 languages, read-aloud audio, community vouching; completion 11.3% -> 54.8%. Supports what we already do (plain copy, Tagalog, vouching, saved drafts). Read-aloud audio is a possible later idea, but adds weight.
+  - Lesson: Wise shows one total-cost number before any commitment, same as row 10. Regulator lines live in footers, which is where ours would go once there is a licence.
+- Next rotation: Revolut PH, Remitly, Tala (recheck), Maya.
 - 2026-12-14: Chime (chime.com/how-it-works), Nubank (landingdoctors.com teardown; nubank.com.br not fetched directly), Home Credit PH OFW loan guide (homecredit.ph/stories/ofw-loan-guide-philippines).
   - Chime: one 'Get started' CTA + 'See how it works' anchor; 3 numbered steps; says plainly 'a financial technology company, not an FDIC-insured bank' and names partner banks in body and footer; numbered disclosures at the bottom; fees as a 'No fees for...' list with the one exception priced ($2.50); FAQ includes 'how does Chime make money'; social proof is one sourced line, no testimonials.
   - Nubank teardown: hero lists many products with no single promise; 100M+ customers underused; heavy hero animation/carousel flagged as a mobile load risk. Lesson for us: keep one promise and one CTA; we already do.
