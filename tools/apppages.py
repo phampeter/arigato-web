@@ -176,6 +176,6 @@ lender_body=f"""<div id="closed" class="closed" hidden>{t('Investor login opens 
   {t('Totals across all Arigato loans.','Kabuuan ng lahat ng loan ng Arigato.','p',' class="hint"')}
   {t('Payments to you','Mga bayad sa iyo','h2')}
   <ul class="pays" id="lpays"></ul>
-  <button class="back" id="lout2">{t('Sign out','Mag-sign out')}</button>
+  <button class="secondary" id="lout2" style="margin-top:28px">{t('Sign out','Mag-sign out')}</button>
 </section>"""
 open(root+'/lenders.html','w').write(page('lenders.html','Investors — Arigato',lender_body,'lender'))
