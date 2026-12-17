@@ -52,16 +52,32 @@
     if (cs.hidden) {
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = T('Enter a valid email address.','Maglagay ng tamang email address.'); return; }
       btn.disabled = true;
-      var r = await sb.auth.signInWithOtp({ email: email, options: { shouldCreateUser: true } });
+      var r;
+      try {
+        r = await Promise.race([
+          sb.auth.signInWithOtp({ email: email, options: { shouldCreateUser: true } }),
+          new Promise(function(res){ setTimeout(function(){ res({ error: { message: 'timeout (no reply in 20s)' } }); }, 20000); })
+        ]);
+      } catch (x) { r = { error: x || { message: 'network' } }; }
       btn.disabled = false;
-      if (r.error) { err.textContent = T('We could not send the code. Wait a minute and try again.','Hindi naipadala ang code. Maghintay ng isang minuto at subukan ulit.'); return; }
+      if (r.error) {
+        if (window.console) console.error('Arigato sign-in:', r.error);
+        err.textContent = T('We could not send the code. Wait a minute and try again.','Hindi naipadala ang code. Maghintay ng isang minuto at subukan ulit.') + ' (' + String(r.error.message || r.error.status || 'error').slice(0, 80) + ')';
+        return;
+      }
       f.querySelector('.emailshow').textContent = email;
       es.hidden = true; cs.hidden = false; f.querySelector('.codein').focus();
     } else {
       var code = (f.querySelector('.codein').value || '').replace(/\D/g, '');
       if (code.length !== 6) { err.textContent = T('Enter the 6 digits from the email.','Ilagay ang 6 na numero mula sa email.'); return; }
       btn.disabled = true;
-      var v = await sb.auth.verifyOtp({ email: email, token: code, type: 'email' });
+      var v;
+      try {
+        v = await Promise.race([
+          sb.auth.verifyOtp({ email: email, token: code, type: 'email' }),
+          new Promise(function(res){ setTimeout(function(){ res({ error: { message: 'timeout' } }); }, 20000); })
+        ]);
+      } catch (x) { v = { error: x || { message: 'network' } }; }
       if (v.error) { btn.disabled = false; err.textContent = T('That code didn’t work. Check the newest email and try again.','Hindi gumana ang code. Tingnan ang pinakabagong email at subukan ulit.'); return; }
       location.reload();
     }
