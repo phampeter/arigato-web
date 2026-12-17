@@ -143,3 +143,4 @@ Memory for the site bot (scheduled task). Read first every run.
 
 ## Metrics baseline
 - No analytics yet (proposal row 3 pending; ref links live since 4 Dec, GoatCounter code still needed from Peter). No numbers to report on 7, 10 or 14 Dec.
+- 2026-12-16 (live request from Peter in session): language toggle label 'Filipino' -> 'Tagalog' on all pages (index, borrow, vouch, apply, v, lenders, tools/apppages.py) and delete.html heading. Internal data-fil attributes and lang code unchanged; image alt 'Filipino family' kept (nationality).
