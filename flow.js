@@ -311,19 +311,25 @@
   function fmtDate(d){ return d.toLocaleDateString(fil() ? 'fil-PH' : 'en-US', {month:'short', day:'numeric', year:'numeric'}); }
   function countUp(el, to, fmt){
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = fmt(to); return; }
-    var t0 = null; function step(ts){ if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / 900); k = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(to * k)); if (k < 1) requestAnimationFrame(step); else el.textContent = fmt(to); }
+    var t0 = null; function step(ts){ if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / 600); k = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(to * k)); if (k < 1) requestAnimationFrame(step); else el.textContent = fmt(to); }
     requestAnimationFrame(step);
   }
   async function lender(){
     if (!live) { notLive(); return; }
-    var user = (await sb.auth.getUser()).data.user;
+    // Session is read locally (no network round trip); the database still checks the token on every query.
+    var sess = (await sb.auth.getSession()).data.session, user = sess && sess.user;
     async function out(){ await sb.auth.signOut(); location.reload(); }
     if (!user) { show('l1'); return; }
-    var q = await sb.from('lenders').select('id,name,principal,currency,monthly_rate,start_date').limit(1);
-    var L = q.data && q.data[0];
+    // All three reads at once instead of one after another.
+    var res = await Promise.all([
+      sb.from('lenders').select('id,name,principal,currency,monthly_rate,start_date').limit(1),
+      sb.from('lender_payments').select('paid_on,amount,note').order('paid_on', {ascending:false}),
+      sb.rpc('pool_stats')
+    ]);
+    var L = res[0].data && res[0].data[0];
     if (!L) { $('#lmail').textContent = user.email || ''; $('#lout').onclick = out; show('l0'); return; }
-    var pays = ((await sb.from('lender_payments').select('paid_on,amount,note').order('paid_on', {ascending:false})).data) || [];
-    var pool = ((await sb.rpc('pool_stats')).data || [])[0] || {};
+    var pays = res[1].data || [];
+    var pool = (res[2].data || [])[0] || {};
     var first = true;
     function render(){
       var cur = L.currency, monthly = Number(L.principal) * Number(L.monthly_rate);
