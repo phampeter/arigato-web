@@ -29,6 +29,9 @@ create policy "lender reads own" on public.lenders for select to authenticated
 drop policy if exists "lender reads own payments" on public.lender_payments;
 create policy "lender reads own payments" on public.lender_payments for select to authenticated
   using (exists (select 1 from public.lenders l where l.id = lender_id and l.email = lower(auth.jwt() ->> 'email')));
+-- Newer Supabase projects don't grant table access to signed-in users automatically; without this the dashboard says "not on our investor list".
+grant select on public.lenders, public.lender_payments to authenticated;
+revoke truncate on public.lenders, public.lender_payments from anon, authenticated;
 -- No insert/update/delete policies: only the team (Table Editor / service role) writes these tables.
 
 -- Pooled totals for the loan book. Only lenders may call it.
