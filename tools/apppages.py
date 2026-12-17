@@ -20,11 +20,11 @@ def sso(n_en,n_fil):
       <form class="emailform" novalidate>
         <div class="emailstep">
         <label class="lbl">{t('Your email','Ang email mo')}<input class="field emailin" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com" style="margin-top:8px"></label>
-        <button class="primary" type="submit">{t('Send me a 6-digit code','Padalhan ako ng 6-digit na code')}</button>
+        <button class="primary" type="submit">{t('Send me a sign-in email','Padalhan ako ng sign-in email')}</button>
         </div>
         <div class="codestep" hidden>
-        <p class="status ok" role="status">{t('We sent a 6-digit code to','Nagpadala kami ng 6-digit na code sa')} <b class="emailshow"></b></p>
-        <label class="lbl">{t('Enter the code','Ilagay ang code')}<input class="field codein" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" placeholder="123456" style="margin-top:8px;letter-spacing:.3em;font-size:24px;text-align:center"></label>
+        <p class="status ok" role="status">{t('We sent a sign-in email to','Nagpadala kami ng sign-in email sa')} <b class="emailshow"></b></p>
+        <label class="lbl">{t('Tap the link in it. Or, if it has a 6-digit code, enter it here','I-tap ang link sa email. O kung may 6-digit na code, ilagay dito')}<input class="field codein" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" placeholder="123456" style="margin-top:8px;letter-spacing:.3em;font-size:24px;text-align:center"></label>
         <button class="primary" type="submit">{t('Continue','Magpatuloy')}</button>
         <button class="back resend" type="button">{t('Use a different email','Ibang email ang gamitin')}</button>
         </div>

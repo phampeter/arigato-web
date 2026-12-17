@@ -55,7 +55,7 @@
       var r;
       try {
         r = await Promise.race([
-          sb.auth.signInWithOtp({ email: email, options: { shouldCreateUser: true } }),
+          sb.auth.signInWithOtp({ email: email, options: { shouldCreateUser: true, emailRedirectTo: location.href.split('#')[0] } }),
           new Promise(function(res){ setTimeout(function(){ res({ error: { message: 'timeout (no reply in 20s)' } }); }, 20000); })
         ]);
       } catch (x) { r = { error: x || { message: 'network' } }; }
