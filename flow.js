@@ -347,7 +347,7 @@
       $('#lrate').textContent = T((Number(L.monthly_rate) * 100).toFixed(1).replace(/\.0$/, '') + '% a month', (Number(L.monthly_rate) * 100).toFixed(1).replace(/\.0$/, '') + '% kada buwan');
       $('#lpays').innerHTML = pays.length ? pays.map(function(p){
         return '<li><span>' + esc(fmtDate(new Date(p.paid_on + 'T00:00:00'))) + (p.note ? ' · ' + esc(p.note) : '') + '</span><b>' + esc(money(p.amount, cur)) + '</b></li>';
-      }).join('') : '<li class="none">' + T('Your first payment is on ' + fmtDate(next) + '.', 'Ang unang bayad mo ay sa ' + fmtDate(next) + '.') + '</li>';
+      }).join('') : '<li class="none">' + T('Your first interest payment is on ' + fmtDate(next) + '.', 'Ang unang bayad ng interes mo ay sa ' + fmtDate(next) + '.') + '</li>';
       var set = first ? countUp : function(el, to, fmt){ el.textContent = fmt(to); };
       set($('#learned'), Math.round(paid), function(v){ return money(v, cur); });
       set($('#pfam'), Number(pool.families || 0), String);

@@ -161,7 +161,7 @@ lender_body=f"""<div id="closed" class="closed" hidden>{t('Investor login opens 
 <section class="step dash" id="l2" data-n="0" hidden>
   <p class="hello" id="lhello"></p>
   <div class="earn"><small>{t('Interest paid to you','Interes na naibayad sa iyo')}</small><b id="learned">0</b><span id="lsince"></span></div>
-  <div class="nextpay"><div><small>{t('Next payment','Susunod na bayad')}</small><b id="lnext"></b></div><div class="amt" id="lnextamt"></div><div class="bar" aria-hidden="true"><i id="lbar"></i></div><span id="ldays"></span></div>
+  <div class="nextpay"><div><small>{t('Next interest payment','Susunod na bayad ng interes')}</small><b id="lnext"></b></div><div class="amt" id="lnextamt"></div><div class="bar" aria-hidden="true"><i id="lbar"></i></div><span id="ldays"></span></div>
   <div class="tiles">
     <div><small>{t('Your capital','Ang kapital mo')}</small><b id="lcap"></b></div>
     <div><small>{t('Rate','Rate')}</small><b id="lrate"></b></div>
@@ -174,7 +174,7 @@ lender_body=f"""<div id="closed" class="closed" hidden>{t('Investor login opens 
     <div><small>{t('Paid back','Naibalik')}</small><b id="prepaid">₱0</b></div>
   </div>
   {t('Totals across all Arigato loans.','Kabuuan ng lahat ng loan ng Arigato.','p',' class="hint"')}
-  {t('Payments to you','Mga bayad sa iyo','h2')}
+  {t('Interest payments to you','Mga bayad ng interes sa iyo','h2')}
   <ul class="pays" id="lpays"></ul>
   <button class="secondary" id="lout2" style="margin-top:28px">{t('Sign out','Mag-sign out')}</button>
 </section>"""
