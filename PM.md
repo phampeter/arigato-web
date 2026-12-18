@@ -66,6 +66,7 @@ Memory for the site bot (scheduled task). Read first every run.
 - 2026-12-16 (Wed, 12:17 run): no New/Approved/Question/Undo rows; rows 3, 8, 9, 10 still Needs approval. Not a PM day. No new commits on main since 2878d69. Nothing shipped, no notification.
 - 2026-12-16 (Wed, 18:19 run): no New/Approved/Question/Undo rows; rows 3, 8, 9, 10 still Needs approval. Not a PM day. No new site commits since 157496c. Nothing shipped, no notification.
 - 2026-12-17 (Thu, 8:19 PT PM run): no New/Approved/Question/Undo rows; rows 3, 8, 9, 10 still Needs approval (8 to 10 waiting since 10 Dec; row 9 is a live inaccurate claim). Peter's 16 Dec session commits (Tagalog label, sign-in fixes, investor dashboard, update emails) audited: clean (below). Added to G8: Privacy should mention the update emails before they're enabled. Comps: Wise (PH page), BCRemit (news); research: Phenomenon Studio Pacific mobile-first case. No new proposals (site sound, 4 items already wait on Peter; don't pad). Nothing shipped, no notification.
+- 2026-12-18 (Fri, 8:19 PT): no New/Approved/Question/Undo rows; rows 3, 8, 9, 10 still Needs approval. Not a PM day. No new commits on main since ce6c391. Nothing shipped, no notification.
 
 ## Audit 2026-12-17 (local server, main 414293f)
 - 10 pages x iPhone 13 / 1440 x EN/Tagalog: no console errors (only sandbox-blocked Google Fonts / jsdelivr), no horizontal scroll, toggle ([data-set-lang=fil]) swaps the H1 on index/borrow/vouch/apply/lenders. v.html H1 comes from Supabase (blocked here), as before.
