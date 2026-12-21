@@ -67,6 +67,12 @@ Memory for the site bot (scheduled task). Read first every run.
 - 2026-12-16 (Wed, 18:19 run): no New/Approved/Question/Undo rows; rows 3, 8, 9, 10 still Needs approval. Not a PM day. No new site commits since 157496c. Nothing shipped, no notification.
 - 2026-12-17 (Thu, 8:19 PT PM run): no New/Approved/Question/Undo rows; rows 3, 8, 9, 10 still Needs approval (8 to 10 waiting since 10 Dec; row 9 is a live inaccurate claim). Peter's 16 Dec session commits (Tagalog label, sign-in fixes, investor dashboard, update emails) audited: clean (below). Added to G8: Privacy should mention the update emails before they're enabled. Comps: Wise (PH page), BCRemit (news); research: Phenomenon Studio Pacific mobile-first case. No new proposals (site sound, 4 items already wait on Peter; don't pad). Nothing shipped, no notification.
 - 2026-12-18 (Fri, 8:19 PT): no New/Approved/Question/Undo rows; rows 3, 8, 9, 10 still Needs approval. Not a PM day. No new commits on main since ce6c391. Nothing shipped, no notification.
+- 2026-12-21 (Mon, 8:19 PT PM run): no New/Approved/Question/Undo rows; rows 3, 8, 9, 10 still Needs approval (8 to 10 waiting since 10 Dec; row 9 is a live inaccurate claim). No site commits since 414293f. Audit clean (below). Comps: Remitly (US->GCash page), Tala (Tala Trust page + Philstar Aug 2026 release), Revolut PH (news only). No new proposals: the 'what you need' list Remitly uses is already on borrow.html, and the other gaps are rows 8 to 10. Nothing shipped, no notification.
+
+## Audit 2026-12-21 (local server, main 0a77a1b = site code 414293f)
+- 9 pages (index, borrow, vouch, apply, lenders, privacy, terms, delete, 404) x iPhone 13 / 1440 x EN/Tagalog: no console errors (only sandbox-blocked Google Fonts / jsdelivr), no horizontal scroll, the toggle swaps the H1 where there is one.
+- Slow 3G iPhone 13: H1 visible 0.49 s, load 1.25 s, ~32 KB before lazy images. Messenger links at y=73 (header) and y=403 (hero): 0 scrolls, 1 tap. Same as 17 Dec.
+- Persona gaps unchanged: price (row 10), who lends (row 9), privacy/operator plus investor sign-in and update emails (row 8), no numbers (row 3).
 
 ## Audit 2026-12-17 (local server, main 414293f)
 - 10 pages x iPhone 13 / 1440 x EN/Tagalog: no console errors (only sandbox-blocked Google Fonts / jsdelivr), no horizontal scroll, toggle ([data-set-lang=fil]) swaps the H1 on index/borrow/vouch/apply/lenders. v.html H1 comes from Supabase (blocked here), as before.
@@ -105,6 +111,13 @@ Memory for the site bot (scheduled task). Read first every run.
 - Investor: still no named team (row 5 pending) and no numbers (row 3 pending). Not re-proposed.
 
 ## Comps studied
+- 2026-12-21: Remitly (remitly.com/us/en/philippines/gcash), Tala (tala.ph/talatrust; philstar.com 2026-08-04 sponsored release), Revolut PH (news: in BSP digital-bank licence talks, Oct 2026; crowdfundinsider.com 2026/10/320561, tribune.net.ph 2026-10-06).
+  - Remitly: H1 names the route ('to GCash from the United States'); a send/receive calculator with Fee and Total rows above the fold; CTA 'Get this rate'; 5 numbered steps plus a separate 'what you need' list; 'delivery time guaranteed or fee back'; licences in the footer; Trustpilot with an 'individual opinions' disclaimer. English only.
+  - Tala Trust: Filipino headline ('Sa Tala, buo ang tiwala'), Taglish body; SEC registration + CA + OPS numbers in the footer with a link to the SEC lending list so visitors can check; 'no hidden fees' heading but no amounts; app ratings and download count; a 'Stay Safe' nav link; reports 70+ cases against fake 'Tala agents' (Philstar).
+  - Revolut: not live in PH yet, so no page to study. Recheck in 2027.
+  - Lesson: both Remitly and Tala lead with 'no hidden fees' and show the total before you commit, which is row 10 again. Tala's 'check us on the SEC list' link only works once there is a registration; don't propose until the team has one. Our 'Stay safe' line (row 6) matches Tala's pattern.
+  - Research: nothing new and sourced beyond what is already logged (webtonic, Unbounce, Phenomenon Studio). searchenginejournal.com 'mobile landing page conversion gap' report noted, not read.
+- Next rotation: Maya (recheck), GCash GCredit/GLoan (recheck), Wise SG->PH, Kiva.
 - 2026-12-17: Wise PH (wise.com/ph/send-money/send-money-to-philippines, stored copy Oct 2026), BCRemit (mb.com.ph 2026-03-11), Phenomenon Studio Pacific Islands case (phenomenonstudio.com, vendor-written).
   - Wise: H1 + 3 benefit bullets + calculator above the fold showing 'Total fees and taxes' as one number and an arrival estimate; 3 numbered steps; arrival-time table by payment method; security list (2-step, fraud checks, funds held separately); BSP licence (Wise Pilipinas Inc.) in the footer only; Trustpilot rating, no testimonials; English only.
   - BCRemit: leads on price (~1% vs 6.4% average) and regulators (BSP, FCA) in press; founder's own remittance story as the trust hook.
