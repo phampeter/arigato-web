@@ -87,4 +87,3 @@ begin
 end $$;
 revoke all on function public.lender_impact() from public, anon;
 grant execute on function public.lender_impact() to authenticated;
-drop function if exists public.pool_stats();
