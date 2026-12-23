@@ -58,3 +58,33 @@ grant execute on function public.pool_stats() to authenticated;
 -- To record an interest payment:
 -- insert into public.lender_payments (lender_id, paid_on, amount, note)
 --   select id, '2027-01-01', 300, 'December interest' from public.lenders where email = 'investor@example.com';
+
+-- ---------- 22 Dec 2026: simpler lender view (deployed, interest, principal due) ----------
+-- Run this part once if the tables above already exist.
+alter table public.lenders add column if not exists term_months int not null default 12 check (term_months between 1 and 60);
+
+-- One row per loan the team has funded, copied from the team's loan ledger. No names, amounts or status:
+-- family_ref is an opaque id (the same family always gets the same one).
+create table if not exists public.ledger_loans (
+  id uuid primary key default gen_random_uuid(),
+  funded_on date not null,
+  family_ref text not null,
+  created_at timestamptz not null default now()
+);
+alter table public.ledger_loans enable row level security;
+revoke all on public.ledger_loans from anon, authenticated;
+-- No policies: only the team (Table Editor / service role) reads or writes it. Lenders get counts through lender_impact().
+
+-- "You helped N families": loans funded since this lender's money came in.
+create or replace function public.lender_impact()
+returns table(families bigint, loans_funded bigint)
+language plpgsql security definer set search_path = public as $$
+declare d date;
+begin
+  select l.start_date into d from public.lenders l where l.email = lower(auth.jwt() ->> 'email') limit 1;
+  if d is null then raise exception 'not_a_lender'; end if;
+  return query select count(distinct x.family_ref), count(*) from public.ledger_loans x where x.funded_on >= d;
+end $$;
+revoke all on function public.lender_impact() from public, anon;
+grant execute on function public.lender_impact() to authenticated;
+drop function if exists public.pool_stats();
