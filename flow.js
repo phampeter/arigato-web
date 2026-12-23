@@ -322,14 +322,15 @@
     if (!user) { show('l1'); return; }
     // All three reads at once instead of one after another.
     var res = await Promise.all([
-      sb.from('lenders').select('id,name,principal,currency,monthly_rate,start_date').limit(1),
+      sb.from('lenders').select('*').limit(1),
       sb.from('lender_payments').select('paid_on,amount,note').order('paid_on', {ascending:false}),
-      sb.rpc('pool_stats')
+      sb.rpc('lender_impact')
     ]);
     var L = res[0].data && res[0].data[0];
     if (!L) { $('#lmail').textContent = user.email || ''; $('#lout').onclick = out; show('l0'); return; }
     var pays = res[1].data || [];
-    var pool = (res[2].data || [])[0] || {};
+    // Families and loans funded since this lender joined, from the team's loan ledger. Hidden until there is something to show.
+    var imp = (!res[2].error && (res[2].data || [])[0]) || {};
     var first = true;
     function render(){
       var cur = L.currency, monthly = Number(L.principal) * Number(L.monthly_rate);
@@ -337,23 +338,25 @@
       var start = new Date(L.start_date + 'T00:00:00'), now = new Date(), next = new Date(start), prev = new Date(start), i = 0;
       while (next <= now) { prev = new Date(next); i++; next = new Date(start.getFullYear(), start.getMonth() + i, start.getDate()); }
       var days = Math.max(0, Math.ceil((next - now) / 864e5)), span = Math.max(1, (next - prev) / 864e5);
+      var due = new Date(start.getFullYear(), start.getMonth() + Number(L.term_months || 12), start.getDate());
+      var rate = (Number(L.monthly_rate) * 100).toFixed(1).replace(/\.0$/, '');
       $('#lhello').textContent = T('Hi ' + L.name, 'Hi ' + L.name);
-      $('#lsince').textContent = T('since ' + fmtDate(start), 'mula ' + fmtDate(start));
+      $('#lsince').textContent = T('since ' + fmtDate(start) + ' · ' + rate + '% a month', 'mula ' + fmtDate(start) + ' · ' + rate + '% kada buwan');
       $('#lnext').textContent = fmtDate(next);
       $('#lnextamt').textContent = money(monthly, cur);
       $('#ldays').textContent = days === 0 ? T('Today','Ngayon') : T('in ' + days + (days === 1 ? ' day' : ' days'), 'sa loob ng ' + days + ' araw');
       $('#lbar').style.width = Math.round(100 * (1 - days / span)) + '%';
-      $('#lcap').textContent = money(L.principal, cur);
-      $('#lrate').textContent = T((Number(L.monthly_rate) * 100).toFixed(1).replace(/\.0$/, '') + '% a month', (Number(L.monthly_rate) * 100).toFixed(1).replace(/\.0$/, '') + '% kada buwan');
-      $('#lpays').innerHTML = pays.length ? pays.map(function(p){
+      $('#ldue').textContent = fmtDate(due);
+      var fam = Number(imp.families || 0), loans = Number(imp.loans_funded || 0);
+      $('#limpact').hidden = !(fam > 0);
+      $('#limpact').innerHTML = '<b>' + T('You helped ' + fam + (fam === 1 ? ' family' : ' families'), 'Nakatulong ka sa ' + fam + ' pamilya') + '</b> · ' + T(loans + (loans === 1 ? ' loan funded' : ' loans funded'), loans + ' loan na napondohan');
+      $('#lhist').hidden = !pays.length;
+      $('#lpays').innerHTML = pays.map(function(p){
         return '<li><span>' + esc(fmtDate(new Date(p.paid_on + 'T00:00:00'))) + (p.note ? ' · ' + esc(p.note) : '') + '</span><b>' + esc(money(p.amount, cur)) + '</b></li>';
-      }).join('') : '<li class="none">' + T('Your first interest payment is on ' + fmtDate(next) + '.', 'Ang unang bayad ng interes mo ay sa ' + fmtDate(next) + '.') + '</li>';
+      }).join('');
       var set = first ? countUp : function(el, to, fmt){ el.textContent = fmt(to); };
-      set($('#learned'), Math.round(paid), function(v){ return money(v, cur); });
-      set($('#pfam'), Number(pool.families || 0), String);
-      set($('#ploans'), Number(pool.loans_funded || 0), String);
-      set($('#plent'), Number(pool.lent || 0), peso);
-      set($('#prepaid'), Number(pool.repaid || 0), peso);
+      set($('#lcap'), Math.round(Number(L.principal)), function(v){ return money(v, cur); });
+      $('#learned').textContent = money(paid, cur);
       first = false;
     }
     window.onArigatoLang = render; render();

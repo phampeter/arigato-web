@@ -6,8 +6,6 @@
 <title>Investors — Arigato</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="preconnect" href="https://xyeueeiurwauowxiomov.supabase.co" crossorigin>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&text=ARIGATO&display=swap">
 <link rel="stylesheet" href="site.css">
@@ -53,22 +51,17 @@
 </section>
 <section class="step dash" id="l2" data-n="0" hidden>
   <p class="hello" id="lhello"></p>
-  <div class="earn"><small><span data-en="Interest paid to you" data-fil="Interes na naibayad sa iyo">Interest paid to you</span></small><b id="learned">0</b><span id="lsince"></span></div>
+  <div class="earn"><small><span data-en="Deployed" data-fil="Kapital mong naka-deploy">Deployed</span></small><b id="lcap">0</b><span id="lsince"></span></div>
   <div class="nextpay"><div><small><span data-en="Next interest payment" data-fil="Susunod na bayad ng interes">Next interest payment</span></small><b id="lnext"></b></div><div class="amt" id="lnextamt"></div><div class="bar" aria-hidden="true"><i id="lbar"></i></div><span id="ldays"></span></div>
-  <div class="tiles">
-    <div><small><span data-en="Your capital" data-fil="Ang kapital mo">Your capital</span></small><b id="lcap"></b></div>
-    <div><small><span data-en="Rate" data-fil="Rate">Rate</span></small><b id="lrate"></b></div>
+  <div class="tiles two">
+    <div><small><span data-en="Interest paid to you" data-fil="Interes na naibayad sa iyo">Interest paid to you</span></small><b id="learned">0</b></div>
+    <div><small><span data-en="Principal due" data-fil="Balik ng principal">Principal due</span></small><b id="ldue"></b></div>
   </div>
-  <h2 data-en="Your capital at work" data-fil="Ang kapital mo, gumagana">Your capital at work</h2>
-  <div class="tiles four">
-    <div><small><span data-en="Families helped" data-fil="Pamilyang natulungan">Families helped</span></small><b id="pfam">0</b></div>
-    <div><small><span data-en="Loans funded" data-fil="Loan na napondohan">Loans funded</span></small><b id="ploans">0</b></div>
-    <div><small><span data-en="Lent out" data-fil="Naipautang">Lent out</span></small><b id="plent">₱0</b></div>
-    <div><small><span data-en="Paid back" data-fil="Naibalik">Paid back</span></small><b id="prepaid">₱0</b></div>
-  </div>
-  <p class="hint" data-en="Totals across all Arigato loans." data-fil="Kabuuan ng lahat ng loan ng Arigato.">Totals across all Arigato loans.</p>
+  <p class="impact" id="limpact" hidden></p>
+  <div id="lhist" hidden>
   <h2 data-en="Interest payments to you" data-fil="Mga bayad ng interes sa iyo">Interest payments to you</h2>
   <ul class="pays" id="lpays"></ul>
+  </div>
   <button class="secondary" id="lout2" style="margin-top:28px"><span data-en="Sign out" data-fil="Mag-sign out">Sign out</span></button>
 </section>
 </main>

@@ -290,3 +290,7 @@ footer{background:var(--n)}
 .dash .hint{margin:10px 0 0}
 .tiles{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}
 .tiles.four b{font-size:clamp(20px,6.4vw,28px)}
+.tiles.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tiles.two b{font-size:clamp(16px,4.6vw,20px);white-space:nowrap}
+.impact{margin:22px 0 0;font-size:17px;color:#5A6578;text-align:center}
+.impact b{color:var(--n);font-weight:800}
