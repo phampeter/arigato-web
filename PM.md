@@ -78,6 +78,7 @@ Memory for the site bot (scheduled task). Read first every run.
 - 2026-12-23 (Wed, 10:19 run): same; rows 3, 8, 9, 10 still Needs approval. Not a PM day. Nothing shipped, no notification.
 - 2026-12-23 (Wed, 22:19 run): same; rows 3, 8, 9, 10 still Needs approval. Not a PM day. Nothing shipped, no notification.
 - 2026-12-24 (Thu, 8:19 PT PM run): no New/Approved/Question/Undo rows; rows 3, 8, 9, 10 still Needs approval (8 to 10 waiting 14 days; row 9 is a live inaccurate claim). The 23 Dec runs missed the lender-view merge (6633a1f, Peter's 22 Dec session); audited it now. Found its rebuild of lenders.html via tools/apppages.py dropped the 16 Dec preconnect hints (a983a19). Fixed in the generator, so apply/v/lenders all get them: row 11, 69b6203. Comps: Maya (borrower rates guide), Wise SG->PH; research: ZURB fintech site testing. No new proposals. Added Maya evidence to G10. Notified.
+- 2026-12-24 (Thu, 10:19 PT run): no New/Approved/Question/Undo rows; rows 3, 8, 9, 10 still Needs approval; row 11 Live. Not the PM run (done at 8:19). No site commits since 69b6203. Nothing shipped, no notification.
 
 ## Audit 2026-12-24 (local server, main 69b6203)
 - 9 pages x iPhone 13 / 1440 x EN/Tagalog: no console errors (only sandbox-blocked Google Fonts / jsdelivr), no horizontal scroll, toggle swaps the H1 on index/borrow/vouch/apply/lenders.
