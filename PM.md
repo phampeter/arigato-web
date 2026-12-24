@@ -77,6 +77,14 @@ Memory for the site bot (scheduled task). Read first every run.
 - 2026-12-23 (Wed, 08:19 run): same; rows 3, 8, 9, 10 still Needs approval. Not a PM day. Nothing shipped, no notification.
 - 2026-12-23 (Wed, 10:19 run): same; rows 3, 8, 9, 10 still Needs approval. Not a PM day. Nothing shipped, no notification.
 - 2026-12-23 (Wed, 22:19 run): same; rows 3, 8, 9, 10 still Needs approval. Not a PM day. Nothing shipped, no notification.
+- 2026-12-24 (Thu, 8:19 PT PM run): no New/Approved/Question/Undo rows; rows 3, 8, 9, 10 still Needs approval (8 to 10 waiting 14 days; row 9 is a live inaccurate claim). The 23 Dec runs missed the lender-view merge (6633a1f, Peter's 22 Dec session); audited it now. Found its rebuild of lenders.html via tools/apppages.py dropped the 16 Dec preconnect hints (a983a19). Fixed in the generator, so apply/v/lenders all get them: row 11, 69b6203. Comps: Maya (borrower rates guide), Wise SG->PH; research: ZURB fintech site testing. No new proposals. Added Maya evidence to G10. Notified.
+
+## Audit 2026-12-24 (local server, main 69b6203)
+- 9 pages x iPhone 13 / 1440 x EN/Tagalog: no console errors (only sandbox-blocked Google Fonts / jsdelivr), no horizontal scroll, toggle swaps the H1 on index/borrow/vouch/apply/lenders.
+- Slow 3G iPhone 13: H1 visible 0.51 s, load 1.26 s, ~34 KB before lazy images. Messenger links y=73 (header), y=403 (hero): 0 scrolls, 1 tap.
+- Lender view (9e27cd2): 'Deployed' capital, rate a month, principal due date, interest paid, 'You helped N families · N loans funded' (hidden at 0, from the team's ledger via lender_impact). Real per-investor data behind sign-in, noindex; no public claim. Can't render signed in here (Supabase blocked).
+- Regression found and fixed: tools/apppages.py regenerates apply/v/lenders and never had preconnect, so a983a19's hints were lost. Lesson: hand edits to apply/v/lenders.html are overwritten; edit tools/apppages.py.
+- Persona gaps unchanged: price (row 10), who lends (row 9), privacy/operator plus investor sign-in and update emails (row 8), no numbers (row 3).
 
 ## Audit 2026-12-21 (local server, main 0a77a1b = site code 414293f)
 - 9 pages (index, borrow, vouch, apply, lenders, privacy, terms, delete, 404) x iPhone 13 / 1440 x EN/Tagalog: no console errors (only sandbox-blocked Google Fonts / jsdelivr), no horizontal scroll, the toggle swaps the H1 where there is one.
@@ -120,6 +128,11 @@ Memory for the site bot (scheduled task). Read first every run.
 - Investor: still no named team (row 5 pending) and no numbers (row 3 pending). Not re-proposed.
 
 ## Comps studied
+- 2026-12-24: Maya (maya.ph/stories/understanding-personal-loan-interest-rates-a-guide-for-new-borrowers), Wise SG->PH (wise.com/sg/send-money/to/philippines, stored copy Oct 2026), ZURB 'what financial websites get wrong' (zurb.com/blog, Dec 2025, vendor tests).
+  - Maya: plain second-person guide; one worked example with total repayment (P100,000 at 10% over 12 months, ~P105,500); says look past the rate to fees and full repayment; soft inline CTAs + 'Download now' header/footer. Lesson: same as row 10, a worked total beats a rate.
+  - Wise SG: H1 names the corridor; 3 benefit bullets; calculator with total fee and arrival time; cost table by pay method; 3 numbered steps; MAS licence number; Trustpilot + user count. GCash not named on this page. English only.
+  - ZURB (own Helio panel tests, not independent): vague taglines feel understood but aren't (Ally); a benefits list gave high comprehension but low success (Chime 38%); mobile nav organised by intent beats site categories. Lead with one specific outcome plus proof. Our hero already leads with one outcome; the missing proof is the price (row 10).
+- Next rotation: GCash GLoan (recheck), Kiva (recheck), Klarna PH/BNPL, new PH OFW products via WebSearch.
 - 2026-12-21: Remitly (remitly.com/us/en/philippines/gcash), Tala (tala.ph/talatrust; philstar.com 2026-08-04 sponsored release), Revolut PH (news: in BSP digital-bank licence talks, Oct 2026; crowdfundinsider.com 2026/10/320561, tribune.net.ph 2026-10-06).
   - Remitly: H1 names the route ('to GCash from the United States'); a send/receive calculator with Fee and Total rows above the fold; CTA 'Get this rate'; 5 numbered steps plus a separate 'what you need' list; 'delivery time guaranteed or fee back'; licences in the footer; Trustpilot with an 'individual opinions' disclaimer. English only.
   - Tala Trust: Filipino headline ('Sa Tala, buo ang tiwala'), Taglish body; SEC registration + CA + OPS numbers in the footer with a link to the SEC lending list so visitors can check; 'no hidden fees' heading but no amounts; app ratings and download count; a 'Stay Safe' nav link; reports 70+ cases against fake 'Tala agents' (Philstar).
