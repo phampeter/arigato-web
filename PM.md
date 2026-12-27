@@ -79,6 +79,7 @@ Memory for the site bot (scheduled task). Read first every run.
 - 2026-12-23 (Wed, 22:19 run): same; rows 3, 8, 9, 10 still Needs approval. Not a PM day. Nothing shipped, no notification.
 - 2026-12-24 (Thu, 8:19 PT PM run): no New/Approved/Question/Undo rows; rows 3, 8, 9, 10 still Needs approval (8 to 10 waiting 14 days; row 9 is a live inaccurate claim). The 23 Dec runs missed the lender-view merge (6633a1f, Peter's 22 Dec session); audited it now. Found its rebuild of lenders.html via tools/apppages.py dropped the 16 Dec preconnect hints (a983a19). Fixed in the generator, so apply/v/lenders all get them: row 11, 69b6203. Comps: Maya (borrower rates guide), Wise SG->PH; research: ZURB fintech site testing. No new proposals. Added Maya evidence to G10. Notified.
 - 2026-12-24 (Thu, 10:19 PT run): no New/Approved/Question/Undo rows; rows 3, 8, 9, 10 still Needs approval; row 11 Live. Not the PM run (done at 8:19). No site commits since 69b6203. Nothing shipped, no notification.
+- 2026-12-27 (Sun, Peter live in session): Peter said not to worry about rows 9 and 10; set both to Rejected in the sheet. He asked about Messenger links after getting a Tester role on a Meta test app ('Testing Instant Games - Test1', App ID 231317571086085, cloned from 'Testing Instant Games'): m.me/joinarigato links need no change (they use the Page username, not an app); Tester can't set webhooks or Page tokens; Page Website field needs a Page admin. Explained GoatCounter setup vs Google Analytics; waiting on his choice.
 
 ## Audit 2026-12-24 (local server, main 69b6203)
 - 9 pages x iPhone 13 / 1440 x EN/Tagalog: no console errors (only sandbox-blocked Google Fonts / jsdelivr), no horizontal scroll, toggle swaps the H1 on index/borrow/vouch/apply/lenders.
@@ -180,8 +181,8 @@ Memory for the site bot (scheduled task). Read first every run.
 - 2026-12-07 row 6: 'Stay safe' line (only Page is facebook.com/joinarigato, never ask MPIN/OTP, never pay before cash). P3. Approved by Peter 9 Dec, live c227dd8.
 - 2026-12-07 row 7: homepage OFW card adds 'If they can't pay, we ask you.' (from vouch.html). P2. Approved by Peter 9 Dec, live 9ee8a3a.
 - 2026-12-10 row 8: Privacy/Delete pages cover the web apply flow (email sign-in, GCash number, hosting) and name Rated N Games as operator on Privacy and Terms. P1. Needs approval.
-- 2026-12-10 row 9: vouch.html FAQ: replace 'Arigato lends the money' with 'You don't send any money. You only vouch.' P1. Needs approval.
-- 2026-12-10 row 10: borrow.html 'What does it cost?' states the flat fee (P100 per P1,000; P5,000 -> P5,500 in 30 days). Needs Peter to confirm 10% is final and any late fee. P2. Needs approval.
+- 2026-12-10 row 9: vouch.html FAQ: replace 'Arigato lends the money' with 'You don't send any money. You only vouch.' P1. Rejected 27 Dec by Peter ('don't worry about row 9 and 10'). Don't re-propose or keep flagging.
+- 2026-12-10 row 10: borrow.html 'What does it cost?' states the flat fee (P100 per P1,000; P5,000 -> P5,500 in 30 days). Needs Peter to confirm 10% is final and any late fee. P2. Rejected 27 Dec by Peter ('don't worry about row 9 and 10'). Don't re-propose or keep flagging.
 
 ## Shipped
 - 2026-12-05 (chat session, 5934eb1): calmer look: white page, green only on real buttons, chat preview framed as an example, plain labels instead of pills.
