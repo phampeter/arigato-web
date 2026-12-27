@@ -193,6 +193,7 @@ Memory for the site bot (scheduled task). Read first every run.
 - None.
 
 ## Metrics baseline
+- 2026-12-27: GoatCounter live (596863d, row 3): arigato.goatcounter.com, cookieless, on index/borrow/vouch/privacy/terms/delete/404 only (not apply/v/lenders: sign-in and personal data pages). Messenger taps counted as events messenger-<ref> (site_header/site_hero/site_final, borrow_*, vouch_*). Privacy page lists it (Peter approved live). Baseline starts 27 Dec, but every Messenger CTA leads to a dead 'Facebook user' chat until row 12 is fixed, so early tap numbers measure intent, not chats. Reading numbers on PM runs needs Peter to make the dashboard public or paste numbers; never log in.
 - No analytics yet (proposal row 3 pending; ref links live since 4 Dec, GoatCounter code still needed from Peter). No numbers to report on 7, 10 or 14 Dec.
 - 2026-12-16 (live request from Peter in session): language toggle label 'Filipino' -> 'Tagalog' on all pages (index, borrow, vouch, apply, v, lenders, tools/apppages.py) and delete.html heading. Internal data-fil attributes and lang code unchanged; image alt 'Filipino family' kept (nationality).
 - 2026-12-16 (Peter in session): investor sign-in hung with the button disabled after entering email. Added a 20s timeout to the send-code and verify-code calls, so the button comes back and the error shows a short reason (e.g. timeout, rate limit) in brackets. Likely root cause is on the Supabase side (email sending / SMTP), not the page.
